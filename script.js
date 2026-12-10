@@ -25,13 +25,13 @@
       name: 'Brownis Nadia',
       variant: 'Kemasan Box (15 potong) · Campur 3 Rasa',
       unitPrice: 27000,
-      priceDisplay: 'Box Rp27.000 · Mika Rp8.000',
+      priceDisplay: 'Box Rp27.000 · Mika Rp10.000',
       img: './assets/render-brownies.png',
       alt: 'Brownis Nadia varian pandan, mocca, dan coklat bertabur wijen',
       width: 1254,
       height: 1254,
       whisper: 'Bolu panggang lembut bertabur wijen dengan tiga pilihan rasa: Pandan harum, Mocca karamel, dan Coklat pekat.',
-      menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp27.000) dan Mika isi 4 (Rp8.000).',
+      menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp27.000) dan Mika isi 4 (Rp10.000).',
       texture: 'Ciri khas: Pandan, Mocca & Coklat · Taburan wijen panggang',
       quickLabel: '+ Tambah Brownis Box ke Keranjang'
     },
@@ -53,17 +53,17 @@
     pia: {
       id: 'pia',
       name: 'Pia',
-      variant: 'Isian lembut padat',
-      unitPrice: null,
-      priceDisplay: 'Konfirmasi via WA',
+      variant: 'Sebungkus isi 5 · Campur',
+      unitPrice: 5000,
+      priceDisplay: 'Rp5.000 / bungkus (isi 5)',
       img: './assets/render-pia.png',
-      alt: 'Pia Nadia Bakery dengan kulit renyah dan isian padat',
+      alt: 'Pia Nadia Bakery rasa Kacang Ijo, Kelapa, dan Coklat',
       width: 1254,
       height: 1254,
-      whisper: 'Kue pia rumahan dengan kulit renyah membungkus isian lembut manis yang padat di bagian tengah.',
-      menuNote: 'Kue pia rumahan dengan kulit renyah dan isian lembut manis.',
-      texture: 'Ciri khas: Kulit renyah · Isian lembut padat',
-      quickLabel: '+ Tambah Pia ke Keranjang'
+      whisper: 'Kue pia rumahan sebungkus isi 5 seharga Rp5.000 dengan pilihan stok rasa Kacang Ijo, Kelapa, dan Coklat.',
+      menuNote: 'Kue pia rumahan sebungkus isi 5 seharga Rp5.000. Tersedia stok rasa Kacang Ijo, Kelapa, dan Coklat.',
+      texture: 'Stok rasa: Kacang Ijo · Kelapa · Coklat (isi 5 / bungkus)',
+      quickLabel: '+ Tambah Pia (Rp5.000) ke Keranjang'
     }
   };
 
@@ -156,7 +156,7 @@
 
     if (knownSubtotal > 0) {
       lines.push('');
-      lines.push(`Estimasi Subtotal Brownis: ${formatRupiah(knownSubtotal)}${hasUnpriced ? ' (+ harga roti/pia)' : ''}`);
+      lines.push(`Estimasi Subtotal: ${formatRupiah(knownSubtotal)}${hasUnpriced ? ' (+ harga roti)' : ''}`);
     }
 
     const nameVal = orderNameInput?.value.trim();
@@ -280,11 +280,11 @@
 
     if (cartSummaryNote) {
       if (knownSubtotal > 0 && hasUnpriced) {
-        cartSummaryNote.textContent = 'Termasuk roti/pia yang harganya dikonfirmasi tim Nadia via WhatsApp.';
+        cartSummaryNote.textContent = 'Termasuk roti yang harganya dikonfirmasi tim Nadia via WhatsApp.';
       } else if (hasUnpriced) {
-        cartSummaryNote.textContent = 'Harga roti, roti kering, dan pia diinformasikan tim Nadia via WhatsApp.';
+        cartSummaryNote.textContent = 'Harga Roti Original dan Roti Kering diinformasikan tim Nadia via WhatsApp.';
       } else {
-        cartSummaryNote.textContent = 'Harga sesuai kemasan resmi Brownis Nadia.';
+        cartSummaryNote.textContent = 'Harga sesuai daftar resmi Nadia Bakery.';
       }
     }
 
@@ -411,9 +411,23 @@
   const menuPreviewTexture = document.querySelector('#menu-preview-texture');
   const menuPreviewAdd = document.querySelector('#menu-preview-add');
   const menuTiltStage = document.querySelector('#menu-tilt-stage');
+  const piaFlavorSelector = document.querySelector('#pia-flavor-selector');
+  const piaChipBtns = [...document.querySelectorAll('.pia-chip[data-pia-flavor]')];
   let activeMenuKey = 'roti';
+  let selectedPiaFlavor = 'Campur';
 
   bindTilt(menuTiltStage);
+
+  piaChipBtns.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectedPiaFlavor = chip.dataset.piaFlavor;
+      piaChipBtns.forEach((other) => {
+        const active = other === chip;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
 
   function selectMenuRow(key) {
     const item = BAKERY_ITEMS[key];
@@ -437,6 +451,7 @@
     if (menuPreviewPrice) menuPreviewPrice.textContent = item.priceDisplay;
     if (menuPreviewNote) menuPreviewNote.textContent = item.menuNote;
     if (menuPreviewTexture) menuPreviewTexture.textContent = item.texture;
+    if (piaFlavorSelector) piaFlavorSelector.hidden = key !== 'pia';
   }
 
   menuSelectBtns.forEach((btn) => {
@@ -455,14 +470,23 @@
 
   menuPreviewAdd?.addEventListener('click', () => {
     const item = BAKERY_ITEMS[activeMenuKey];
-    if (item) addToCart(item);
+    if (!item) return;
+    if (activeMenuKey === 'pia') {
+      addToCart({
+        ...item,
+        id: `pia-${selectedPiaFlavor.toLowerCase().replace(/\s+/g, '-')}`,
+        variant: `Sebungkus isi 5 · ${selectedPiaFlavor}`
+      });
+      return;
+    }
+    addToCart(item);
   });
 
   // 5. Interactive Visual Brownies Tray Builder
   const FLAVOR_LABELS = { pandan: 'Pandan', mocca: 'Mocca', coklat: 'Coklat' };
   const PACK_META = {
     box: { count: 15, price: 27000, title: 'Kemasan Box · 15 Potong', short: 'Kemasan Box (15 potong)' },
-    mika: { count: 4, price: 8000, title: 'Kemasan Mika · 4 Potong', short: 'Kemasan Mika (4 potong)' }
+    mika: { count: 4, price: 10000, title: 'Kemasan Mika · 4 Potong', short: 'Kemasan Mika (4 potong)' }
   };
 
   const brownieTrayEl = document.querySelector('#brownie-tray');
@@ -609,7 +633,7 @@
     {
       src: './assets/brownies-nadia.jpg',
       alt: 'Foto asli Kemasan Box isi 15 potong Brownis Nadia Campur 3 Rasa',
-      caption: '03 / KEMASAN BOX ISI 15 · Rp27.000 per box (Mika isi 4 Rp8.000)'
+      caption: '03 / KEMASAN BOX ISI 15 · Rp27.000 per box (Mika isi 4 Rp10.000)'
     }
   ];
 

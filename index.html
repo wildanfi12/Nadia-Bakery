@@ -124,7 +124,7 @@
                   <strong>Brownis Nadia</strong>
                   <span class="row-desc">Bolu panggang lembut tabur wijen: Pandan, Mocca, dan Coklat.</span>
                 </span>
-                <span class="row-price">Box Rp27.000 · Mika Rp8.000</span>
+                <span class="row-price">Box Rp27.000 · Mika Rp10.000</span>
               </button>
               <button type="button" class="row-add-btn" data-add-item="brownies" aria-label="Tambah Brownis Nadia Box ke keranjang">+ Tambah</button>
             </div>
@@ -148,9 +148,9 @@
                 <span class="row-num">04</span>
                 <span class="row-main">
                   <strong>Pia</strong>
-                  <span class="row-desc">Kue pia rumahan dengan kulit renyah dan isian lembut yang padat.</span>
+                  <span class="row-desc">Rasa Kacang Ijo, Kelapa, dan Coklat. Sebungkus isi 5.</span>
                 </span>
-                <span class="row-price">Harga via WA</span>
+                <span class="row-price">Rp5.000 / bungkus (isi 5)</span>
               </button>
               <button type="button" class="row-add-btn" data-add-item="pia" aria-label="Tambah Pia ke keranjang">+ Tambah</button>
             </div>
@@ -169,6 +169,15 @@
               </div>
               <p id="menu-preview-note" class="preview-note">Roti manis rumahan bertekstur empuk dengan permukaan kuning keemasan mengilap.</p>
               <p id="menu-preview-texture" class="preview-texture">Ciri khas: Empuk lembut · Olesan kuning keemasan</p>
+              <div id="pia-flavor-selector" class="pia-flavor-selector" hidden>
+                <span class="pia-selector-label">Pilih Rasa Pia (isi 5 · Rp5.000)</span>
+                <div class="pia-chip-row" role="group" aria-label="Pilih rasa Pia">
+                  <button type="button" class="pia-chip active" data-pia-flavor="Campur" aria-pressed="true">Campur</button>
+                  <button type="button" class="pia-chip" data-pia-flavor="Kacang Ijo" aria-pressed="false">Kacang Ijo</button>
+                  <button type="button" class="pia-chip" data-pia-flavor="Kelapa" aria-pressed="false">Kelapa</button>
+                  <button type="button" class="pia-chip" data-pia-flavor="Coklat" aria-pressed="false">Coklat</button>
+                </div>
+              </div>
               <div class="preview-actions">
                 <button type="button" id="menu-preview-add" class="btn btn-accent btn-full">+ Tambah ke Keranjang</button>
               </div>
@@ -197,7 +206,7 @@
               </button>
               <button type="button" class="tray-pack-btn" data-tray-pack="mika" aria-pressed="false">
                 <strong>Kemasan Mika · 4 Potong</strong>
-                <span>Rp8.000</span>
+                <span>Rp10.000</span>
               </button>
             </div>
           </div>
@@ -310,7 +319,7 @@
           <p class="about-lead">Berdiri sejak 2005, Nadia Bakery adalah pabrik roti rumahan di Jl. H. Johari No. 85. Kami meracik Roti Original, Brownis Pandan Mocca Coklat bertabur wijen, Roti Kering, dan Pia secara langsung dengan tekstur lembut dan rasa yang akrab di meja keluarga.</p>
           <ul class="about-points">
             <li><strong>Dipanggang Rumahan:</strong> Diproduksi langsung setiap hari di pabrik roti rumahan kami di Simpang Sebabi.</li>
-            <li><strong>Varian Terpilih:</strong> Tersedia Roti Original, Roti Kering, Pia, serta Brownis 3 rasa (Box 15 potong Rp27.000 &amp; Mika 4 potong Rp8.000).</li>
+            <li><strong>Varian Terpilih:</strong> Tersedia Roti Original, Roti Kering, Pia sebungkus isi 5 seharga Rp5.000 (rasa Kacang Ijo, Kelapa, Coklat), serta Brownis 3 rasa (Box 15 potong Rp27.000 &amp; Mika 4 potong Rp10.000).</li>
             <li><strong>Pesan Langsung:</strong> Susun pesanan lewat Keranjang dan kirim langsung ke WhatsApp tim Nadia tanpa perantara.</li>
           </ul>
         </div>
@@ -370,7 +379,7 @@
               </button>
               <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
                 <div>
-                  <p>Brownis Nadia tersedia dalam Kemasan Box isi 15 seharga Rp27.000 dan Kemasan Mika isi 4 seharga Rp8.000. Untuk harga serta ketersediaan Roti Original, Roti Kering, dan Pia, silakan konfirmasi langsung via WhatsApp.</p>
+                  <p>Brownis Nadia tersedia dalam Kemasan Box isi 15 seharga Rp27.000 dan Kemasan Mika isi 4 seharga Rp10.000. Pia tersedia seharga Rp5.000 per bungkus isi 5 (pilihan rasa Kacang Ijo, Kelapa, dan Coklat). Untuk harga serta ketersediaan Roti Original dan Roti Kering, silakan konfirmasi langsung via WhatsApp.</p>
                 </div>
               </div>
             </div>
@@ -474,7 +483,7 @@
 
         <div class="drawer-summary">
           <div class="summary-row">
-            <span>Estimasi Subtotal Brownis</span>
+            <span>Estimasi Subtotal</span>
             <strong id="cart-summary-total">Rp0</strong>
           </div>
           <p id="cart-summary-note" class="summary-note"></p>
