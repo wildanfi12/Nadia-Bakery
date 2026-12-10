@@ -4,70 +4,70 @@
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const WA_BASE = 'https://wa.me/6285652428856';
 
-  const PRODUCT_CATALOG = {
+  const BAKERY_ITEMS = {
     roti: {
       id: 'roti',
       name: 'Roti Original',
       variant: 'Roti manis rumahan',
       unitPrice: null,
+      priceDisplay: 'Konfirmasi via WA',
       img: './assets/render-roti.png',
       alt: 'Roti Original Nadia Bakery berbentuk bulat keemasan mengilap',
       width: 1536,
       height: 1024,
-      tag: 'FRESH · SOFT · PREMIUM TASTE',
-      priceLabel: 'Tanya harga via WA',
-      desc: 'Roti Original bulat dengan permukaan panggang keemasan mengilap dan tekstur empuk untuk menemani pagi.',
-      texture: 'Empuk lembut, olesan kuning keemasan mengilap',
-      pairing: 'Sarapan pagi, bekal sekolah, teman kopi',
-      quickAddLabel: '+ Tambah Roti Original ke Keranjang'
+      whisper: 'Roti Original bulat beroles kuning keemasan mengilap, dipanggang hangat dari pabrik roti rumahan di Simpang Sebabi.',
+      menuNote: 'Roti manis rumahan bertekstur empuk dengan permukaan kuning keemasan mengilap.',
+      texture: 'Ciri khas: Empuk lembut · Olesan kuning keemasan',
+      quickLabel: '+ Catat Roti Original ke Struk',
+      waText: 'Halo Nadia Bakery, boleh tanya harga dan stok Roti Original?'
     },
     brownies: {
-      id: 'brownies',
+      id: 'brownies-box-mix',
       name: 'Brownis Nadia',
-      variant: 'Kemasan Box (Isi 15) · Campur 3 Rasa',
+      variant: 'Kemasan Box (15 potong) · Campur 3 Rasa',
       unitPrice: 27000,
+      priceDisplay: 'Box Rp27.000 · Mika Rp8.000',
       img: './assets/render-brownies.png',
       alt: 'Brownis Nadia varian pandan, mocca, dan coklat bertabur wijen',
       width: 1254,
       height: 1254,
-      tag: 'PANDAN · MOCCA · COKLAT',
-      priceLabel: 'Box Rp27.000 · Mika Rp8.000',
-      desc: 'Bolu panggang lembut bertabur wijen dengan tiga varian rasa favorit: pandan harum, mocca karamel, dan coklat pekat.',
-      texture: 'Berpori lembut dengan taburan wijen panggang',
-      pairing: 'Hantaran keluarga, suguhan tamu, teman teh',
-      quickAddLabel: '+ Tambah Brownis Box (Rp27.000)'
+      whisper: 'Bolu panggang lembut bertabur wijen dengan tiga pilihan rasa: Pandan harum, Mocca karamel, dan Coklat pekat.',
+      menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp27.000) dan Mika isi 4 (Rp8.000).',
+      texture: 'Ciri khas: Pandan, Mocca & Coklat · Taburan wijen panggang',
+      quickLabel: '+ Catat Brownis Box (Rp27.000)',
+      waText: 'Halo Nadia Bakery, saya ingin pesan Brownis Nadia.'
     },
     kering: {
       id: 'kering',
       name: 'Roti Kering',
       variant: 'Irisan panggang renyah',
       unitPrice: null,
+      priceDisplay: 'Konfirmasi via WA',
       img: './assets/render-kering.png',
       alt: 'Roti Kering panggang Nadia Bakery dengan taburan keju tipis',
       width: 1374,
       height: 1145,
-      tag: 'RENYAH · TAHAN LAMA',
-      priceLabel: 'Tanya harga via WA',
-      desc: 'Irisan roti panggang renyah berwarna kuning mentega dengan taburan keju ringan untuk teman obrolan santai.',
-      texture: 'Renyah garing, pinggiran panggang keemasan',
-      pairing: 'Teman teh hangat, kopi sore, camilan meja tamu',
-      quickAddLabel: '+ Tambah Roti Kering ke Keranjang'
+      whisper: 'Irisan roti panggang kuning mentega yang renyah dengan taburan keju ringan untuk teman minum teh sore.',
+      menuNote: 'Irisan roti panggang renyah bertabur keju tipis, cocok untuk camilan santai atau suguhan tamu.',
+      texture: 'Ciri khas: Renyah garing · Taburan keju ringan',
+      quickLabel: '+ Catat Roti Kering ke Struk',
+      waText: 'Halo Nadia Bakery, boleh tanya harga dan stok Roti Kering?'
     },
     pia: {
       id: 'pia',
       name: 'Pia Berlapis',
       variant: 'Isian lembut padat',
       unitPrice: null,
+      priceDisplay: 'Konfirmasi via WA',
       img: './assets/render-pia.png',
       alt: 'Pia Berlapis Nadia Bakery dengan kulit tipis dan isian padat',
       width: 1254,
       height: 1254,
-      tag: 'KULIT TIPIS · ISIAN PADAT',
-      priceLabel: 'Tanya harga via WA',
-      desc: 'Kue pia rumahan dengan kulit tipis berlapis renyah dan isian lembut manis yang pas dinikmati bersama keluarga.',
-      texture: 'Kulit tipis berlapis renyah, isi lembut padat',
-      pairing: 'Camilan sore, bingkisan keluarga, teman teh',
-      quickAddLabel: '+ Tambah Pia Berlapis ke Keranjang'
+      whisper: 'Kulit panggang tipis berlapis renyah membungkus isian lembut manis yang padat di bagian tengah.',
+      menuNote: 'Kue pia rumahan dengan kulit berlapis renyah dan isian lembut manis.',
+      texture: 'Ciri khas: Kulit tipis berlapis · Isian lembut padat',
+      quickLabel: '+ Catat Pia Berlapis ke Struk',
+      waText: 'Halo Nadia Bakery, boleh tanya harga dan pilihan Pia?'
     }
   };
 
@@ -75,7 +75,7 @@
     return `Rp${Number(amount).toLocaleString('id-ID')}`;
   }
 
-  // 1. Mobile Navigation Menu
+  // 1. Mobile Masthead Menu
   const menuButton = document.querySelector('.menu-toggle');
   const menuLabel = menuButton?.querySelector('.menu-label');
   const menuIcon = menuButton?.querySelector('.menu-icon');
@@ -90,36 +90,30 @@
   }
 
   if (menuButton && navigation) {
-    menuButton.addEventListener('click', () => {
-      setMenuState(!navigation.classList.contains('open'));
-    });
-
+    menuButton.addEventListener('click', () => setMenuState(!navigation.classList.contains('open')));
     navigation.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMenuState(false));
     });
-
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && navigation.classList.contains('open')) {
         setMenuState(false);
         menuButton.focus();
       }
     });
-
     document.addEventListener('click', (event) => {
-      if (navigation.classList.contains('open') && !event.target.closest('.site-header')) {
+      if (navigation.classList.contains('open') && !event.target.closest('.masthead')) {
         setMenuState(false);
       }
     });
-
     window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
       if (event.matches) setMenuState(false);
     });
   }
 
-  // 2. Order Cart State & Drawer
+  // 2. Kraft-Paper Struk Drawer
   const cart = [];
   const cartOpenBtn = document.querySelector('#cart-open-btn');
-  const closingOpenCartBtn = document.querySelector('#closing-open-cart');
+  const footerOpenCartBtn = document.querySelector('#footer-open-cart');
   const cartBadge = document.querySelector('#cart-badge');
   const orderDrawer = document.querySelector('#order-drawer');
   const drawerBackdrop = document.querySelector('#drawer-backdrop');
@@ -155,7 +149,7 @@
     let hasUnpriced = false;
 
     cart.forEach((item, index) => {
-      const priceInfo = item.unitPrice !== null
+      const priceText = item.unitPrice !== null
         ? formatRupiah(item.unitPrice * item.qty)
         : 'konfirmasi harga via WA';
       if (item.unitPrice !== null) {
@@ -163,7 +157,7 @@
       } else {
         hasUnpriced = true;
       }
-      lines.push(`${index + 1}. ${item.name} (${item.variant}) x${item.qty} - ${priceInfo}`);
+      lines.push(`${index + 1}. ${item.name} (${item.variant}) x${item.qty} - ${priceText}`);
     });
 
     if (knownSubtotal > 0) {
@@ -171,19 +165,18 @@
       lines.push(`Estimasi Subtotal Brownis: ${formatRupiah(knownSubtotal)}${hasUnpriced ? ' (+ harga roti/pia)' : ''}`);
     }
 
-    const customerName = orderNameInput?.value.trim();
-    const orderNote = orderNoteInput?.value.trim();
-    if (customerName) lines.push(`Nama Pemesan: ${customerName}`);
-    if (orderNote) lines.push(`Catatan: ${orderNote}`);
+    const nameVal = orderNameInput?.value.trim();
+    const noteVal = orderNoteInput?.value.trim();
+    if (nameVal) lines.push(`Nama Pemesan: ${nameVal}`);
+    if (noteVal) lines.push(`Catatan: ${noteVal}`);
     lines.push('');
     lines.push('Mohon konfirmasi ketersediaan dan total akhirnya. Terima kasih.');
     return lines.join('\n');
   }
 
   function syncOrderLinks() {
-    const message = buildOrderMessage();
     if (sendWaBtn) {
-      sendWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(message)}`;
+      sendWaBtn.href = `${WA_BASE}?text=${encodeURIComponent(buildOrderMessage())}`;
     }
   }
 
@@ -225,24 +218,17 @@
       img.className = 'cart-item-img';
       img.src = item.img;
       img.alt = item.name;
-      img.width = 64;
-      img.height = 64;
+      img.width = 56;
+      img.height = 56;
 
       const info = document.createElement('div');
-      info.className = 'cart-item-info';
-
-      const top = document.createElement('div');
-      top.className = 'cart-item-top';
-
-      const titleWrap = document.createElement('div');
       const nameEl = document.createElement('div');
       nameEl.className = 'cart-item-name';
       nameEl.textContent = item.name;
+
       const metaEl = document.createElement('div');
       metaEl.className = 'cart-item-meta';
       metaEl.textContent = `${item.variant} · ${item.unitPrice !== null ? formatRupiah(item.unitPrice) : 'Konfirmasi WA'}`;
-      titleWrap.append(nameEl, metaEl);
-      top.append(titleWrap);
 
       const bottom = document.createElement('div');
       bottom.className = 'cart-item-bottom';
@@ -256,11 +242,8 @@
       decBtn.setAttribute('aria-label', `Kurangi jumlah ${item.name}`);
       decBtn.textContent = '−';
       decBtn.addEventListener('click', () => {
-        if (item.qty > 1) {
-          item.qty -= 1;
-        } else {
-          cart.splice(idx, 1);
-        }
+        if (item.qty > 1) item.qty -= 1;
+        else cart.splice(idx, 1);
         renderCart();
       });
 
@@ -290,7 +273,7 @@
       });
 
       bottom.append(qtyGroup, removeBtn);
-      info.append(top, bottom);
+      info.append(nameEl, metaEl, bottom);
       li.append(img, info);
       return li;
     });
@@ -303,11 +286,11 @@
 
     if (cartSummaryNote) {
       if (knownSubtotal > 0 && hasUnpriced) {
-        cartSummaryNote.textContent = 'Termasuk item roti/pia yang harganya dikonfirmasi tim Nadia via WhatsApp.';
+        cartSummaryNote.textContent = 'Termasuk roti/pia yang harganya dikonfirmasi tim Nadia via WhatsApp.';
       } else if (hasUnpriced) {
-        cartSummaryNote.textContent = 'Harga roti, roti kering, dan pia akan diinformasikan tim Nadia via WhatsApp.';
+        cartSummaryNote.textContent = 'Harga roti, roti kering, dan pia diinformasikan tim Nadia via WhatsApp.';
       } else {
-        cartSummaryNote.textContent = 'Harga sesuai daftar kemasan resmi Brownis Nadia.';
+        cartSummaryNote.textContent = 'Harga sesuai kemasan resmi Brownis Nadia.';
       }
     }
 
@@ -316,13 +299,10 @@
 
   function addToCart(entry) {
     const existing = cart.find((item) => item.id === entry.id && item.variant === entry.variant);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({ ...entry, qty: 1 });
-    }
+    if (existing) existing.qty += 1;
+    else cart.push({ ...entry, qty: 1 });
     renderCart();
-    showToast(`${entry.name} (${entry.variant}) ditambahkan ke keranjang`);
+    showToast(`${entry.name} (${entry.variant}) dicatat ke struk`);
   }
 
   function openDrawer(triggerEl) {
@@ -342,12 +322,12 @@
   }
 
   cartOpenBtn?.addEventListener('click', () => openDrawer(cartOpenBtn));
-  closingOpenCartBtn?.addEventListener('click', () => openDrawer(closingOpenCartBtn));
+  footerOpenCartBtn?.addEventListener('click', () => openDrawer(footerOpenCartBtn));
   drawerCloseBtn?.addEventListener('click', closeDrawer);
   drawerBackdrop?.addEventListener('click', closeDrawer);
   drawerBrowseBtn?.addEventListener('click', () => {
     closeDrawer();
-    document.querySelector('#menu')?.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+    document.querySelector('#rakit-kotak')?.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
   });
 
   document.addEventListener('keydown', (event) => {
@@ -360,34 +340,27 @@
   orderNoteInput?.addEventListener('input', syncOrderLinks);
 
   copyOrderBtn?.addEventListener('click', async () => {
-    const text = buildOrderMessage();
     try {
-      await navigator.clipboard.writeText(text);
-      if (copyOrderStatus) copyOrderStatus.textContent = 'Ringkasan pesanan berhasil disalin!';
+      await navigator.clipboard.writeText(buildOrderMessage());
+      if (copyOrderStatus) copyOrderStatus.textContent = 'Struk pesanan berhasil disalin!';
     } catch {
-      if (copyOrderStatus) copyOrderStatus.textContent = 'Salin otomatis tidak didukung. Gunakan tombol Kirim WhatsApp.';
+      if (copyOrderStatus) copyOrderStatus.textContent = 'Salin otomatis tidak didukung. Gunakan tombol Kirim ke WhatsApp.';
     }
   });
 
   renderCart();
 
-  // 3. Hero Interactive 4-Tab Switcher + Tilt + Scroll Depth
-  const heroTabs = [...document.querySelectorAll('[data-hero-item]')];
-  const heroStage = document.querySelector('#hero-visual-stage');
+  // 3. Magazine Cover Hero Switcher & 3D Tilt
+  const heroTabs = [...document.querySelectorAll('.ledger-tab[data-hero-item]')];
   const heroTiltWrap = document.querySelector('#hero-tilt-wrap');
   const heroFoodImg = document.querySelector('#hero-food-img');
-  const heroDesc = document.querySelector('#hero-desc');
-  const heroTexture = document.querySelector('#hero-meta-texture');
-  const heroPairing = document.querySelector('#hero-meta-pairing');
-  const heroItemName = document.querySelector('#hero-item-name');
-  const heroItemTag = document.querySelector('#hero-item-tag');
-  const heroItemPrice = document.querySelector('#hero-item-price');
+  const heroWhisper = document.querySelector('#hero-whisper');
   const heroQuickAdd = document.querySelector('#hero-quick-add');
   let activeHeroKey = 'roti';
 
   function selectHeroItem(key) {
-    const item = PRODUCT_CATALOG[key];
-    if (!item || !heroFoodImg || !heroStage) return;
+    const item = BAKERY_ITEMS[key];
+    if (!item || !heroFoodImg) return;
     activeHeroKey = key;
 
     heroTabs.forEach((tab) => {
@@ -396,14 +369,8 @@
       tab.setAttribute('aria-selected', String(selected));
     });
 
-    heroStage.dataset.item = key;
-    if (heroDesc) heroDesc.textContent = item.desc;
-    if (heroTexture) heroTexture.textContent = item.texture;
-    if (heroPairing) heroPairing.textContent = item.pairing;
-    if (heroItemName) heroItemName.textContent = item.name;
-    if (heroItemTag) heroItemTag.textContent = item.tag;
-    if (heroItemPrice) heroItemPrice.textContent = item.priceLabel;
-    if (heroQuickAdd) heroQuickAdd.textContent = item.quickAddLabel;
+    if (heroWhisper) heroWhisper.textContent = item.whisper;
+    if (heroQuickAdd) heroQuickAdd.textContent = item.quickLabel;
 
     if (reducedMotionQuery.matches) {
       heroFoodImg.src = item.img;
@@ -428,14 +395,12 @@
   });
 
   heroQuickAdd?.addEventListener('click', () => {
-    const item = PRODUCT_CATALOG[activeHeroKey];
+    const item = BAKERY_ITEMS[activeHeroKey];
     if (item) addToCart(item);
   });
 
-  function bindTiltStage(el, clickableInspect = false) {
+  function bindTilt(el) {
     if (!el) return;
-    let timer = 0;
-
     el.addEventListener('pointermove', (event) => {
       if (reducedMotionQuery.matches || event.pointerType !== 'mouse') return;
       const rect = el.getBoundingClientRect();
@@ -444,225 +409,282 @@
       el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
       el.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
     });
-
     el.addEventListener('pointerleave', () => {
       el.style.setProperty('--ry', '0deg');
       el.style.setProperty('--rx', '0deg');
     });
-
-    if (clickableInspect) {
-      el.addEventListener('click', () => {
-        clearTimeout(timer);
-        el.classList.remove('inspect-active');
-        void el.offsetWidth;
-        el.classList.add('inspect-active');
-        timer = window.setTimeout(() => el.classList.remove('inspect-active'), 680);
-      });
-    }
   }
 
-  bindTiltStage(heroStage, false);
-  document.querySelectorAll('[data-tilt-stage]').forEach((stage) => bindTiltStage(stage, true));
+  bindTilt(heroTiltWrap);
 
-  // Subtle hero scroll depth
-  let scrollTick = false;
-  window.addEventListener('scroll', () => {
-    if (reducedMotionQuery.matches || scrollTick || !heroTiltWrap) return;
-    scrollTick = true;
-    requestAnimationFrame(() => {
-      const y = Math.min(28, window.scrollY * 0.05);
-      heroTiltWrap.style.translate = `0 ${y.toFixed(1)}px`;
-      scrollTick = false;
-    });
-  }, { passive: true });
+  // 4. Editorial Print Menu Sheet
+  const menuRows = [...document.querySelectorAll('.menu-row[data-menu-key]')];
+  const menuSelectBtns = [...document.querySelectorAll('[data-select-menu]')];
+  const menuPreviewImg = document.querySelector('#menu-preview-img');
+  const menuPreviewTitle = document.querySelector('#menu-preview-title');
+  const menuPreviewPrice = document.querySelector('#menu-preview-price');
+  const menuPreviewNote = document.querySelector('#menu-preview-note');
+  const menuPreviewTexture = document.querySelector('#menu-preview-texture');
+  const menuPreviewAdd = document.querySelector('#menu-preview-add');
+  const menuWaLink = document.querySelector('#menu-wa-link');
+  const menuTiltStage = document.querySelector('#menu-tilt-stage');
+  let activeMenuKey = 'roti';
 
-  // 4. Menu Category Filters
-  const filterButtons = [...document.querySelectorAll('.filter-btn[data-filter]')];
-  const productCards = [...document.querySelectorAll('.product-card[data-category]')];
-  const catalogCountEl = document.querySelector('#catalog-count');
-  const catalogEmptyEl = document.querySelector('#catalog-empty');
-  const resetFilterBtn = document.querySelector('#reset-filter');
+  bindTilt(menuTiltStage);
 
-  function applyCategoryFilter(category) {
-    let visible = 0;
+  function selectMenuRow(key) {
+    const item = BAKERY_ITEMS[key];
+    if (!item) return;
+    activeMenuKey = key;
 
-    filterButtons.forEach((btn) => {
-      const active = btn.dataset.filter === category;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
+    menuRows.forEach((row) => {
+      const active = row.dataset.menuKey === key;
+      row.classList.toggle('active', active);
+      const btn = row.querySelector('[data-select-menu]');
+      if (btn) btn.setAttribute('aria-current', String(active));
     });
 
-    productCards.forEach((card) => {
-      const match = category === 'all' || card.dataset.category === category;
-      card.hidden = !match;
-      if (match) visible += 1;
-    });
-
-    if (catalogCountEl) {
-      catalogCountEl.textContent = `Menampilkan ${visible} dari ${productCards.length} pilihan`;
+    if (menuPreviewImg) {
+      menuPreviewImg.src = item.img;
+      menuPreviewImg.alt = item.alt;
+      menuPreviewImg.width = item.width;
+      menuPreviewImg.height = item.height;
     }
-
-    if (catalogEmptyEl) {
-      catalogEmptyEl.hidden = visible > 0;
-    }
+    if (menuPreviewTitle) menuPreviewTitle.textContent = item.name;
+    if (menuPreviewPrice) menuPreviewPrice.textContent = item.priceDisplay;
+    if (menuPreviewNote) menuPreviewNote.textContent = item.menuNote;
+    if (menuPreviewTexture) menuPreviewTexture.textContent = item.texture;
+    if (menuWaLink) menuWaLink.href = `${WA_BASE}?text=${encodeURIComponent(item.waText)}`;
   }
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => applyCategoryFilter(btn.dataset.filter || 'all'));
+  menuSelectBtns.forEach((btn) => {
+    const key = btn.dataset.selectMenu;
+    btn.addEventListener('click', () => selectMenuRow(key));
+    btn.addEventListener('mouseenter', () => selectMenuRow(key));
+    btn.addEventListener('focus', () => selectMenuRow(key));
   });
 
-  resetFilterBtn?.addEventListener('click', () => applyCategoryFilter('all'));
-
-  // 5. Brownies Builder & Companion Quick Add
-  const packButtons = [...document.querySelectorAll('[data-pack]')];
-  const flavorButtons = [...document.querySelectorAll('[data-flavor]')];
-  const browniesPriceDisplay = document.querySelector('#brownies-price-display');
-  const addBrowniesBtn = document.querySelector('#add-brownies-btn');
-
-  let selectedPack = {
-    code: 'box',
-    label: 'Kemasan Box (Isi 15)',
-    price: 27000
-  };
-  let selectedFlavor = 'Campur 3 Rasa';
-
-  packButtons.forEach((btn) => {
+  document.querySelectorAll('[data-add-item]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      packButtons.forEach((other) => {
-        const active = other === btn;
-        other.classList.toggle('active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-      selectedPack = {
-        code: btn.dataset.pack,
-        label: btn.dataset.packLabel,
-        price: Number(btn.dataset.price)
-      };
-      if (browniesPriceDisplay) {
-        browniesPriceDisplay.textContent = `${formatRupiah(selectedPack.price)} / ${selectedPack.code}`;
-      }
-    });
-  });
-
-  flavorButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      flavorButtons.forEach((other) => {
-        const active = other === btn;
-        other.classList.toggle('active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-      selectedFlavor = btn.dataset.flavor;
-    });
-  });
-
-  addBrowniesBtn?.addEventListener('click', () => {
-    addToCart({
-      id: `brownies-${selectedPack.code}`,
-      name: 'Brownis Nadia',
-      variant: `${selectedPack.label} · ${selectedFlavor}`,
-      unitPrice: selectedPack.price,
-      img: './assets/render-brownies.png'
-    });
-  });
-
-  document.querySelectorAll('[data-add-product]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = PRODUCT_CATALOG[btn.dataset.addProduct];
+      const item = BAKERY_ITEMS[btn.dataset.addItem];
       if (item) addToCart(item);
     });
   });
 
-  document.querySelectorAll('[data-quick-pack]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const isBox = btn.dataset.quickPack === 'box';
-      addToCart({
-        id: isBox ? 'brownies-box' : 'brownies-mika',
-        name: 'Brownis Nadia',
-        variant: `${isBox ? 'Kemasan Box (Isi 15)' : 'Kemasan Mika (Isi 4)'} · Campur 3 Rasa`,
-        unitPrice: isBox ? 27000 : 8000,
-        img: './assets/render-brownies.png'
+  menuPreviewAdd?.addEventListener('click', () => {
+    const item = BAKERY_ITEMS[activeMenuKey];
+    if (item) addToCart(item);
+  });
+
+  // 5. Interactive Visual Brownies Tray Builder
+  const FLAVOR_LABELS = { pandan: 'Pandan', mocca: 'Mocca', coklat: 'Coklat' };
+  const FLAVOR_CODES = { pandan: 'P', mocca: 'M', coklat: 'C' };
+  const PACK_META = {
+    box: { count: 15, price: 27000, title: 'Kemasan Box · 15 Potong', short: 'Kemasan Box (15 potong)' },
+    mika: { count: 4, price: 8000, title: 'Kemasan Mika · 4 Potong', short: 'Kemasan Mika (4 potong)' }
+  };
+
+  const brownieTrayEl = document.querySelector('#brownie-tray');
+  const trayBoxLabel = document.querySelector('#tray-box-label');
+  const trayBreakdown = document.querySelector('#tray-breakdown');
+  const trayPriceEl = document.querySelector('#tray-price');
+  const trayPackBtns = [...document.querySelectorAll('[data-tray-pack]')];
+  const brushBtns = [...document.querySelectorAll('[data-brush]')];
+  const presetBtns = [...document.querySelectorAll('[data-preset]')];
+  const addCustomTrayBtn = document.querySelector('#add-custom-tray-btn');
+
+  let trayPack = 'box';
+  let activeBrush = 'pandan';
+  let slices = [];
+
+  function createPresetSlices(pack, preset) {
+    const count = PACK_META[pack].count;
+    if (preset !== 'mix') {
+      return Array.from({ length: count }, () => preset);
+    }
+    if (pack === 'box') {
+      return [
+        ...Array(5).fill('pandan'),
+        ...Array(5).fill('mocca'),
+        ...Array(5).fill('coklat')
+      ];
+    }
+    return ['pandan', 'mocca', 'coklat', 'pandan'];
+  }
+
+  function getFlavorCounts() {
+    const counts = { pandan: 0, mocca: 0, coklat: 0 };
+    slices.forEach((f) => {
+      counts[f] = (counts[f] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function getMixDescription() {
+    const counts = getFlavorCounts();
+    const parts = [];
+    if (counts.pandan > 0) parts.push(`${counts.pandan} Pandan`);
+    if (counts.mocca > 0) parts.push(`${counts.mocca} Mocca`);
+    if (counts.coklat > 0) parts.push(`${counts.coklat} Coklat`);
+    return parts.join(' · ');
+  }
+
+  function updateTraySummary() {
+    const meta = PACK_META[trayPack];
+    if (trayBoxLabel) trayBoxLabel.textContent = meta.title.toUpperCase();
+    if (trayPriceEl) trayPriceEl.textContent = formatRupiah(meta.price);
+    if (trayBreakdown) trayBreakdown.textContent = `${getMixDescription()} (${meta.count} potong)`;
+  }
+
+  function renderTray(focusIdx = -1, paintedIdx = -1) {
+    if (!brownieTrayEl) return;
+    brownieTrayEl.dataset.pack = trayPack;
+
+    const nodes = slices.map((flavor, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `brownie-slice slice-${flavor}`;
+      if (idx === paintedIdx) btn.classList.add('slice-painted');
+      btn.textContent = trayPack === 'mika' ? FLAVOR_LABELS[flavor] : FLAVOR_CODES[flavor];
+      btn.setAttribute(
+        'aria-label',
+        `Potongan ${idx + 1}: ${FLAVOR_LABELS[flavor]}. Ketuk untuk ubah ke ${FLAVOR_LABELS[activeBrush]}`
+      );
+      btn.addEventListener('click', () => {
+        slices[idx] = activeBrush;
+        renderTray(idx, idx);
       });
+      return btn;
+    });
+
+    brownieTrayEl.replaceChildren(...nodes);
+    updateTraySummary();
+
+    if (focusIdx >= 0 && nodes[focusIdx]) {
+      nodes[focusIdx].focus();
+    }
+  }
+
+  trayPackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      trayPack = btn.dataset.trayPack;
+      trayPackBtns.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      slices = createPresetSlices(trayPack, 'mix');
+      renderTray();
     });
   });
 
-  // 6. Brownies Studio Photo Switcher
-  const STUDIO_SLIDES = [
+  brushBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBrush = btn.dataset.brush;
+      brushBtns.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      renderTray();
+    });
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      slices = createPresetSlices(trayPack, btn.dataset.preset);
+      renderTray();
+    });
+  });
+
+  addCustomTrayBtn?.addEventListener('click', () => {
+    const meta = PACK_META[trayPack];
+    const counts = getFlavorCounts();
+    const mixText = getMixDescription();
+    addToCart({
+      id: `brownies-${trayPack}-${counts.pandan}p-${counts.mocca}m-${counts.coklat}c`,
+      name: 'Brownis Nadia',
+      variant: `${meta.short} · ${mixText}`,
+      unitPrice: meta.price,
+      img: './assets/render-brownies.png'
+    });
+  });
+
+  slices = createPresetSlices('box', 'mix');
+  renderTray();
+
+  // 6. Lookbook Photo Lightbox
+  const LOOKBOOK_PHOTOS = [
     {
       src: './assets/poster-brownies-1.png',
       alt: 'Poster foto asli Brownis Nadia rasa pandan dengan taburan wijen',
-      caption: '01 / BROWNIS PANDAN WIJEN',
-      contain: false
+      caption: '01 / PANDAN WIJEN · Fresh, Soft & Premium Taste'
     },
     {
       src: './assets/poster-brownies-2.png',
       alt: 'Poster foto asli Brownis Nadia varian pandan, mocca, dan coklat',
-      caption: '02 / MOCCA, COKLAT & PANDAN',
-      contain: false
+      caption: '02 / TIGA RASA SEKOTAK · Pandan, Mocca & Coklat'
     },
     {
       src: './assets/brownies-nadia.jpg',
-      alt: 'Foto kemasan box isi 15 potong Brownis Nadia Campur 3 Rasa',
-      caption: '03 / KEMASAN BOX ISI 15 (RP27.000)',
-      contain: true
+      alt: 'Foto asli Kemasan Box isi 15 potong Brownis Nadia Campur 3 Rasa',
+      caption: '03 / KEMASAN BOX ISI 15 · Rp27.000 per box (Mika isi 4 Rp8.000)'
     }
   ];
 
-  const studioFrame = document.querySelector('#studio-stage');
-  const studioPhoto = document.querySelector('#studio-photo');
-  const studioCaption = document.querySelector('#studio-caption');
-  const studioStatus = document.querySelector('#studio-status');
-  const studioFlavorBtns = [...document.querySelectorAll('.flavor-btn[data-studio-index]')];
-  const studioDots = [...document.querySelectorAll('.studio-dot[data-studio-index]')];
-  const studioPrevBtn = document.querySelector('#studio-prev');
-  const studioNextBtn = document.querySelector('#studio-next');
-  let studioIndex = 0;
+  const lightboxEl = document.querySelector('#photo-lightbox');
+  const lightboxBackdrop = document.querySelector('#lightbox-backdrop');
+  const lightboxClose = document.querySelector('#lightbox-close');
+  const lightboxImg = document.querySelector('#lightbox-img');
+  const lightboxCaption = document.querySelector('#lightbox-caption');
+  const lightboxPrev = document.querySelector('#lightbox-prev');
+  const lightboxNext = document.querySelector('#lightbox-next');
+  let lightboxIndex = 0;
+  let lastPhotoTrigger = null;
 
-  function setStudioSlide(nextIdx, announce = false) {
-    if (!studioPhoto || !studioFrame) return;
-    studioIndex = (nextIdx + STUDIO_SLIDES.length) % STUDIO_SLIDES.length;
-    const slide = STUDIO_SLIDES[studioIndex];
-
-    studioPhoto.src = slide.src;
-    studioPhoto.alt = slide.alt;
-    studioFrame.classList.toggle('is-contain', slide.contain);
-    if (studioCaption) studioCaption.textContent = slide.caption;
-
-    studioFlavorBtns.forEach((btn, idx) => {
-      const active = idx === studioIndex;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-
-    studioDots.forEach((dot, idx) => {
-      const active = idx === studioIndex;
-      dot.classList.toggle('active', active);
-      dot.setAttribute('aria-current', String(active));
-    });
-
-    if (announce && studioStatus) {
-      studioStatus.textContent = `Foto ${studioIndex + 1} dari ${STUDIO_SLIDES.length}: ${slide.alt}`;
+  function updateLightbox(idx) {
+    lightboxIndex = (idx + LOOKBOOK_PHOTOS.length) % LOOKBOOK_PHOTOS.length;
+    const photo = LOOKBOOK_PHOTOS[lightboxIndex];
+    if (lightboxImg) {
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.alt;
     }
+    if (lightboxCaption) lightboxCaption.textContent = photo.caption;
   }
 
-  studioFlavorBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setStudioSlide(Number(btn.dataset.studioIndex), true));
+  function openLightbox(idx, triggerEl) {
+    if (!lightboxEl) return;
+    lastPhotoTrigger = triggerEl;
+    updateLightbox(idx);
+    lightboxEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lightboxClose?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    lightboxEl.hidden = true;
+    document.body.style.overflow = '';
+    lastPhotoTrigger?.focus();
+  }
+
+  document.querySelectorAll('[data-lightbox-index]').forEach((btn) => {
+    btn.addEventListener('click', () => openLightbox(Number(btn.dataset.lightboxIndex), btn));
   });
 
-  studioDots.forEach((dot) => {
-    dot.addEventListener('click', () => setStudioSlide(Number(dot.dataset.studioIndex), true));
+  lightboxPrev?.addEventListener('click', () => updateLightbox(lightboxIndex - 1));
+  lightboxNext?.addEventListener('click', () => updateLightbox(lightboxIndex + 1));
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxBackdrop?.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (event) => {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') updateLightbox(lightboxIndex - 1);
+    if (event.key === 'ArrowRight') updateLightbox(lightboxIndex + 1);
   });
 
-  studioPrevBtn?.addEventListener('click', () => setStudioSlide(studioIndex - 1, true));
-  studioNextBtn?.addEventListener('click', () => setStudioSlide(studioIndex + 1, true));
-
-  studioFrame?.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      setStudioSlide(studioIndex + (event.key === 'ArrowRight' ? 1 : -1), true);
-    }
-  });
-
-  // 7. Copy Address Button
+  // 7. Copy Address
   const copyAddressBtn = document.querySelector('#copy-address-btn');
   const copyAddressStatus = document.querySelector('#copy-address-status');
   const FULL_ADDRESS = 'Nadia Bakery (Ai Nurhayati) - Jl. H. Johari No. 85, Simpang Sebabi (Pabrik Roti Rumahan, patokan Pabrik Roti Zainal), Kec. Telawang, Kab. Kotawaringin Timur, Kalimantan Tengah 74352';
@@ -672,7 +694,7 @@
       await navigator.clipboard.writeText(FULL_ADDRESS);
       if (copyAddressStatus) copyAddressStatus.textContent = 'Alamat lengkap Nadia Bakery berhasil disalin!';
     } catch {
-      if (copyAddressStatus) copyAddressStatus.textContent = 'Silakan salin alamat di atas atau buka langsung di Google Maps.';
+      if (copyAddressStatus) copyAddressStatus.textContent = 'Silakan salin alamat di atas atau buka Google Maps.';
     }
   });
 
@@ -693,7 +715,7 @@
     });
   });
 
-  // 9. One-time Scroll Reveal & Image Fallback & Year
+  // 9. One-time Scroll Reveal & Year
   const revealEls = [...document.querySelectorAll('.reveal')];
   if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('in-view'));
@@ -708,12 +730,6 @@
     }, { threshold: 0.1 });
     revealEls.forEach((el) => observer.observe(el));
   }
-
-  document.querySelectorAll('img').forEach((img) => {
-    img.addEventListener('error', () => {
-      img.alt = img.alt || 'Visual produk Nadia Bakery';
-    });
-  });
 
   const yearEl = document.querySelector('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
