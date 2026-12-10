@@ -478,7 +478,6 @@
 
   // 5. Interactive Visual Brownies Tray Builder
   const FLAVOR_LABELS = { pandan: 'Pandan', mocca: 'Mocca', coklat: 'Coklat' };
-  const FLAVOR_CODES = { pandan: 'P', mocca: 'M', coklat: 'C' };
   const PACK_META = {
     box: { count: 15, price: 27000, title: 'Kemasan Box · 15 Potong', short: 'Kemasan Box (15 potong)' },
     mika: { count: 4, price: 8000, title: 'Kemasan Mika · 4 Potong', short: 'Kemasan Mika (4 potong)' }
@@ -545,7 +544,7 @@
       btn.type = 'button';
       btn.className = `brownie-slice slice-${flavor}`;
       if (idx === paintedIdx) btn.classList.add('slice-painted');
-      btn.textContent = trayPack === 'mika' ? FLAVOR_LABELS[flavor] : FLAVOR_CODES[flavor];
+      btn.textContent = FLAVOR_LABELS[flavor];
       btn.setAttribute(
         'aria-label',
         `Potongan ${idx + 1}: ${FLAVOR_LABELS[flavor]}. Ketuk untuk ubah ke ${FLAVOR_LABELS[activeBrush]}`
