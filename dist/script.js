@@ -24,14 +24,14 @@
       id: 'brownies-box-mix',
       name: 'Brownis Nadia',
       variant: 'Kemasan Box (15 potong) · Campur 3 Rasa',
-      unitPrice: 27000,
-      priceDisplay: 'Box Rp27.000 · Mika Rp10.000',
+      unitPrice: 35000,
+      priceDisplay: 'Box Rp35.000 · Mika Rp10.000',
       img: './assets/render-brownies.png',
       alt: 'Brownis Nadia varian pandan, mocca, dan coklat bertabur wijen',
       width: 1254,
       height: 1254,
       whisper: 'Bolu panggang lembut bertabur wijen dengan tiga pilihan rasa: Pandan harum, Mocca karamel, dan Coklat pekat.',
-      menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp27.000) dan Mika isi 4 (Rp10.000).',
+      menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp35.000) dan Mika isi 4 (Rp10.000).',
       texture: 'Ciri khas: Pandan, Mocca & Coklat · Taburan wijen panggang',
       quickLabel: '+ Tambah Brownis Box ke Keranjang'
     },
@@ -485,7 +485,7 @@
   // 5. Interactive Visual Brownies Tray Builder
   const FLAVOR_LABELS = { pandan: 'Pandan', mocca: 'Mocca', coklat: 'Coklat' };
   const PACK_META = {
-    box: { count: 15, price: 27000, title: 'Kemasan Box · 15 Potong', short: 'Kemasan Box (15 potong)' },
+    box: { count: 15, price: 35000, title: 'Kemasan Box · 15 Potong', short: 'Kemasan Box (15 potong)' },
     mika: { count: 4, price: 10000, title: 'Kemasan Mika · 4 Potong', short: 'Kemasan Mika (4 potong)' }
   };
 
@@ -633,7 +633,7 @@
     {
       src: './assets/brownies-nadia.jpg',
       alt: 'Foto asli Kemasan Box isi 15 potong Brownis Nadia Campur 3 Rasa',
-      caption: '03 / KEMASAN BOX ISI 15 · Rp27.000 per box (Mika isi 4 Rp10.000)'
+      caption: '03 / KEMASAN BOX ISI 15 · Rp35.000 per box (Mika isi 4 Rp10.000)'
     }
   ];
 
