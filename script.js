@@ -18,8 +18,7 @@
       whisper: 'Roti Original bulat beroles kuning keemasan mengilap, dipanggang hangat dari pabrik roti rumahan di Simpang Sebabi.',
       menuNote: 'Roti manis rumahan bertekstur empuk dengan permukaan kuning keemasan mengilap.',
       texture: 'Ciri khas: Empuk lembut · Olesan kuning keemasan',
-      quickLabel: '+ Catat Roti Original ke Struk',
-      waText: 'Halo Nadia Bakery, boleh tanya harga dan stok Roti Original?'
+      quickLabel: '+ Tambah Roti Original ke Keranjang'
     },
     brownies: {
       id: 'brownies-box-mix',
@@ -34,8 +33,7 @@
       whisper: 'Bolu panggang lembut bertabur wijen dengan tiga pilihan rasa: Pandan harum, Mocca karamel, dan Coklat pekat.',
       menuNote: 'Bolu panggang lembut bertabur wijen. Tersedia Kemasan Box isi 15 (Rp27.000) dan Mika isi 4 (Rp8.000).',
       texture: 'Ciri khas: Pandan, Mocca & Coklat · Taburan wijen panggang',
-      quickLabel: '+ Catat Brownis Box (Rp27.000)',
-      waText: 'Halo Nadia Bakery, saya ingin pesan Brownis Nadia.'
+      quickLabel: '+ Tambah Brownis Box ke Keranjang'
     },
     kering: {
       id: 'kering',
@@ -50,24 +48,22 @@
       whisper: 'Irisan roti panggang kuning mentega yang renyah dengan taburan keju ringan untuk teman minum teh sore.',
       menuNote: 'Irisan roti panggang renyah bertabur keju tipis, cocok untuk camilan santai atau suguhan tamu.',
       texture: 'Ciri khas: Renyah garing · Taburan keju ringan',
-      quickLabel: '+ Catat Roti Kering ke Struk',
-      waText: 'Halo Nadia Bakery, boleh tanya harga dan stok Roti Kering?'
+      quickLabel: '+ Tambah Roti Kering ke Keranjang'
     },
     pia: {
       id: 'pia',
-      name: 'Pia Berlapis',
+      name: 'Pia',
       variant: 'Isian lembut padat',
       unitPrice: null,
       priceDisplay: 'Konfirmasi via WA',
       img: './assets/render-pia.png',
-      alt: 'Pia Berlapis Nadia Bakery dengan kulit tipis dan isian padat',
+      alt: 'Pia Nadia Bakery dengan kulit renyah dan isian padat',
       width: 1254,
       height: 1254,
-      whisper: 'Kulit panggang tipis berlapis renyah membungkus isian lembut manis yang padat di bagian tengah.',
-      menuNote: 'Kue pia rumahan dengan kulit berlapis renyah dan isian lembut manis.',
-      texture: 'Ciri khas: Kulit tipis berlapis · Isian lembut padat',
-      quickLabel: '+ Catat Pia Berlapis ke Struk',
-      waText: 'Halo Nadia Bakery, boleh tanya harga dan pilihan Pia?'
+      whisper: 'Kue pia rumahan dengan kulit renyah membungkus isian lembut manis yang padat di bagian tengah.',
+      menuNote: 'Kue pia rumahan dengan kulit renyah dan isian lembut manis.',
+      texture: 'Ciri khas: Kulit renyah · Isian lembut padat',
+      quickLabel: '+ Tambah Pia ke Keranjang'
     }
   };
 
@@ -110,7 +106,7 @@
     });
   }
 
-  // 2. Kraft-Paper Struk Drawer
+  // 2. Keranjang Pesanan Drawer -> WhatsApp +62 856-5242-8856
   const cart = [];
   const cartOpenBtn = document.querySelector('#cart-open-btn');
   const footerOpenCartBtn = document.querySelector('#footer-open-cart');
@@ -127,8 +123,6 @@
   const cartSummaryTotal = document.querySelector('#cart-summary-total');
   const cartSummaryNote = document.querySelector('#cart-summary-note');
   const sendWaBtn = document.querySelector('#send-wa-btn');
-  const copyOrderBtn = document.querySelector('#copy-order-btn');
-  const copyOrderStatus = document.querySelector('#copy-order-status');
   const toastEl = document.querySelector('#toast');
   let toastTimer = 0;
   let lastTriggerBtn = null;
@@ -302,7 +296,7 @@
     if (existing) existing.qty += 1;
     else cart.push({ ...entry, qty: 1 });
     renderCart();
-    showToast(`${entry.name} (${entry.variant}) dicatat ke struk`);
+    showToast(`${entry.name} (${entry.variant}) ditambahkan ke keranjang`);
   }
 
   function openDrawer(triggerEl) {
@@ -310,7 +304,6 @@
     lastTriggerBtn = triggerEl || cartOpenBtn;
     orderDrawer.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (copyOrderStatus) copyOrderStatus.textContent = '';
     drawerCloseBtn?.focus();
   }
 
@@ -339,18 +332,9 @@
   orderNameInput?.addEventListener('input', syncOrderLinks);
   orderNoteInput?.addEventListener('input', syncOrderLinks);
 
-  copyOrderBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(buildOrderMessage());
-      if (copyOrderStatus) copyOrderStatus.textContent = 'Struk pesanan berhasil disalin!';
-    } catch {
-      if (copyOrderStatus) copyOrderStatus.textContent = 'Salin otomatis tidak didukung. Gunakan tombol Kirim ke WhatsApp.';
-    }
-  });
-
   renderCart();
 
-  // 3. Magazine Cover Hero Switcher & 3D Tilt
+  // 3. Hero Switcher & 3D Tilt
   const heroTabs = [...document.querySelectorAll('.ledger-tab[data-hero-item]')];
   const heroTiltWrap = document.querySelector('#hero-tilt-wrap');
   const heroFoodImg = document.querySelector('#hero-food-img');
@@ -417,7 +401,7 @@
 
   bindTilt(heroTiltWrap);
 
-  // 4. Editorial Print Menu Sheet
+  // 4. Clean Menu Ledger
   const menuRows = [...document.querySelectorAll('.menu-row[data-menu-key]')];
   const menuSelectBtns = [...document.querySelectorAll('[data-select-menu]')];
   const menuPreviewImg = document.querySelector('#menu-preview-img');
@@ -426,7 +410,6 @@
   const menuPreviewNote = document.querySelector('#menu-preview-note');
   const menuPreviewTexture = document.querySelector('#menu-preview-texture');
   const menuPreviewAdd = document.querySelector('#menu-preview-add');
-  const menuWaLink = document.querySelector('#menu-wa-link');
   const menuTiltStage = document.querySelector('#menu-tilt-stage');
   let activeMenuKey = 'roti';
 
@@ -454,7 +437,6 @@
     if (menuPreviewPrice) menuPreviewPrice.textContent = item.priceDisplay;
     if (menuPreviewNote) menuPreviewNote.textContent = item.menuNote;
     if (menuPreviewTexture) menuPreviewTexture.textContent = item.texture;
-    if (menuWaLink) menuWaLink.href = `${WA_BASE}?text=${encodeURIComponent(item.waText)}`;
   }
 
   menuSelectBtns.forEach((btn) => {
@@ -683,21 +665,7 @@
     if (event.key === 'ArrowRight') updateLightbox(lightboxIndex + 1);
   });
 
-  // 7. Copy Address
-  const copyAddressBtn = document.querySelector('#copy-address-btn');
-  const copyAddressStatus = document.querySelector('#copy-address-status');
-  const FULL_ADDRESS = 'Nadia Bakery (Ai Nurhayati) - Jl. H. Johari No. 85, Simpang Sebabi (Pabrik Roti Rumahan, patokan Pabrik Roti Zainal), Kec. Telawang, Kab. Kotawaringin Timur, Kalimantan Tengah 74352';
-
-  copyAddressBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(FULL_ADDRESS);
-      if (copyAddressStatus) copyAddressStatus.textContent = 'Alamat lengkap Nadia Bakery berhasil disalin!';
-    } catch {
-      if (copyAddressStatus) copyAddressStatus.textContent = 'Silakan salin alamat di atas atau buka Google Maps.';
-    }
-  });
-
-  // 8. FAQ Accordion
+  // 7. FAQ Accordion
   const faqTriggers = [...document.querySelectorAll('.faq-trigger')];
   faqTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -714,7 +682,7 @@
     });
   });
 
-  // 9. One-time Scroll Reveal & Year
+  // 8. One-time Scroll Reveal & Year
   const revealEls = [...document.querySelectorAll('.reveal')];
   if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('in-view'));
