@@ -3,303 +3,465 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b84b30">
-  <title>Nadia Bakery: Sepotong Manis, Sehangat Rumah</title>
-  <meta name="description" content="Roti Original, Roti Kering, Brownies, dan Pia dari Nadia Bakery. Homemade dari Parakansalak, Sukabumi. Temukan pilihanmu dan pesan melalui WhatsApp.">
-  <meta property="og:title" content="Nadia Bakery: Sepotong Manis, Sehangat Rumah">
-  <meta property="og:description" content="Roti Original, Roti Kering, Brownies, dan Pia rumahan dari Parakansalak, Sukabumi.">
+  <meta name="theme-color" content="#231712">
+  <title>Nadia Bakery: Pabrik Roti Rumahan Sejak 2005 | Simpang Sebabi</title>
+  <meta name="description" content="Nadia Bakery, pabrik roti rumahan sejak 2005 di Jl. H. Johari No. 85, Simpang Sebabi, Kotawaringin Timur, Kalimantan Tengah. Roti Original, Brownis Pandan Mocca Coklat, Roti Kering, dan Pia.">
+  <meta property="og:title" content="Nadia Bakery: Pabrik Roti Rumahan Sejak 2005">
+  <meta property="og:description" content="Roti Original, Brownies 3 Rasa, Roti Kering, dan Pia rumahan dari Simpang Sebabi, Kalimantan Tengah.">
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#utama">Langsung ke konten</a>
+  <a class="skip-link" href="#beranda">Langsung ke konten</a>
 
-  <header class="header">
+  <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
+      <a href="#beranda" class="brand-logo-link" aria-label="Nadia Bakery Sejak 2005, kembali ke atas">
+        <span class="brand-logo-crop">
+          <img src="./assets/logo-white.png" alt="Logo Nadia Bakery Since 2005" width="2000" height="2000">
+        </span>
+      </a>
+
+      <nav id="navigation" class="header-nav" aria-label="Navigasi utama">
+        <a href="#menu">Menu</a>
+        <a href="#brownies-studio">Brownies Studio</a>
+        <a href="#tentang">Sejak 2005</a>
+        <a href="#lokasi">Lokasi &amp; Pesan</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="cart-open-btn" class="cart-btn" aria-haspopup="dialog" aria-controls="order-drawer">
+          <span>Keranjang</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">
           <span class="menu-label">MENU</span>
           <span class="menu-icon" aria-hidden="true">+</span>
         </button>
-        <nav id="navigation" class="header-nav" aria-label="Navigasi utama">
-          <a href="#cerita">Cerita</a>
-          <a href="#koleksi">Pilihan</a>
-          <a href="#galeri">Galeri</a>
-          <a href="#pesan">Cara Pesan</a>
-        </nav>
-      </div>
-
-      <a class="brand" href="#utama" aria-label="Nadia Bakery, kembali ke atas">nadia bakery</a>
-
-      <div class="header-right">
-        <a class="header-order" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20saya%20ingin%20bertanya%20tentang%20menu%20yang%20tersedia." target="_blank" rel="noopener noreferrer">
-          Pesan <span class="order-full">WhatsApp </span><span aria-hidden="true">↗</span>
-        </a>
       </div>
     </div>
   </header>
 
-  <main id="utama">
+  <main id="beranda">
+    <!-- Band 1: Interactive Meja Oven Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <h1 class="sr-only" id="hero-title">Nadia Bakery. Sepotong manis, sehangat rumah.</h1>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-stamp">NADIA BAKERY · SEJAK 2005 · SIMPANG SEBABI, KALTENG</p>
+          <h1 id="hero-title">Roti Hangat,<br><em>Sehangat Rumah.</em></h1>
+          <p id="hero-desc" class="hero-desc">Roti Original bulat dengan permukaan panggang keemasan mengilap dan tekstur empuk untuk menemani pagi.</p>
 
-      <div class="hero-stage">
-        <svg class="hero-arc" viewBox="0 0 600 180" aria-hidden="true">
-          <defs>
-            <path id="headline-arc" d="M 55,175 A 245,245 0 0,1 545,175"/>
-          </defs>
-          <text class="curved-title">
-            <textPath href="#headline-arc" startOffset="50%" text-anchor="middle">SEPOTONG MANIS, SEHANGAT RUMAH</textPath>
-          </text>
-        </svg>
-
-        <button type="button" class="hero-product-btn" data-inspect="roti" data-note="Roti Original dengan permukaan keemasan yang mengilap, hangat untuk memulai hari." aria-label="Lihat gerak detail Roti Original Nadia">
-          <span class="tilt-wrap">
-            <img class="hero-product-img" src="./assets/render-roti.png" alt="Roti Original Nadia berbentuk bulat keemasan" width="1024" height="1024" fetchpriority="high" decoding="async">
-          </span>
-        </button>
-      </div>
-
-      <p class="hero-caption">ROTI ORIGINAL · ROTI KERING · BROWNIES · PIA</p>
-      <a class="button button-on-dark hero-cta" href="#koleksi">Lihat Pilihan Kami</a>
-
-      <div class="hero-meta">
-        <span>HOMEMADE IN SUKABUMI</span>
-        <span>PARAKANSALAK</span>
-        <span>FRESH · SOFT · PREMIUM TASTE</span>
-      </div>
-    </section>
-
-    <section class="welcome section-wrap reveal" id="cerita" aria-labelledby="cerita-title">
-      <p class="eyebrow">HALO, SELAMAT DATANG</p>
-      <h2 id="cerita-title">UNTUK PAGI YANG PELAN, OBROLAN YANG PANJANG, DAN MOMEN MANIS BERSAMA.</h2>
-      <p class="welcome-copy">Roti Original, Roti Kering, Brownies, dan Pia rumahan dari Parakansalak, Sukabumi. Sesederhana camilan favorit dan orang tersayang di dekatmu.</p>
-      <a class="button button-on-light" href="https://www.instagram.com/nadiabakery_/" target="_blank" rel="noopener noreferrer">Kunjungi Instagram Nadia <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="collection section-wrap" id="koleksi" aria-labelledby="koleksi-title">
-      <div class="collection-top reveal">
-        <div class="collection-heading">
-          <p class="eyebrow">PILIHAN DARI DAPUR KAMI</p>
-          <h2 id="koleksi-title">ADA MANIS UNTUK SETIAP SUASANA.</h2>
-        </div>
-        <div class="collection-controls">
-          <p class="collection-lead">Untuk teman ngopi, bekal cerita, atau sekadar memanjakan diri.</p>
-          <div class="filters" role="group" aria-label="Filter kategori produk">
-            <button type="button" class="active" data-filter="all" aria-pressed="true">Semua pilihan <span class="filter-count">04</span></button>
-            <button type="button" data-filter="roti" aria-pressed="false">Roti Original</button>
-            <button type="button" data-filter="kering" aria-pressed="false">Roti Kering</button>
-            <button type="button" data-filter="brownies" aria-pressed="false">Brownies</button>
-            <button type="button" data-filter="pia" aria-pressed="false">Pia</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="catalog-bar">
-        <p class="tasting-note" id="tasting-note" aria-live="polite">Sentuh visual produk untuk melihat catatan dapur Nadia.</p>
-        <p class="catalog-count" id="catalog-count">Menampilkan 4 dari 4 pilihan</p>
-      </div>
-
-      <div class="products">
-        <article class="product reveal" data-category="roti">
-          <button type="button" class="product-stage" data-inspect="roti" data-note="Roti Original dengan permukaan keemasan yang mengilap, hangat untuk memulai hari." aria-label="Lihat detail Roti Original">
-            <span class="tilt-wrap">
-              <img src="./assets/render-roti.png" alt="Ilustrasi Roti Original Nadia berbentuk bulat keemasan" width="1024" height="1024" loading="lazy" decoding="async">
-            </span>
-            <span class="stage-hint" aria-hidden="true">Sentuh untuk detail</span>
-          </button>
-          <div class="product-title">
-            <h3>Roti Original</h3>
-            <span class="product-number">01</span>
-          </div>
-          <p>Teman sederhana untuk sarapan dan sela-sela hari yang sibuk.</p>
-          <a class="product-link" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20lihat%20pilihan%20roti%20original%20hari%20ini%3F" target="_blank" rel="noopener noreferrer">
-            <span>Tanya Roti Original</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="product reveal" data-category="kering">
-          <button type="button" class="product-stage" data-inspect="kering" data-note="Irisan renyah dengan tekstur panggang yang pas menemani obrolan panjang." aria-label="Lihat detail Roti Kering">
-            <span class="tilt-wrap">
-              <img src="./assets/render-kering.png" alt="Ilustrasi irisan Roti Kering panggang Nadia" width="1024" height="1024" loading="lazy" decoding="async">
-            </span>
-            <span class="stage-hint" aria-hidden="true">Sentuh untuk detail</span>
-          </button>
-          <div class="product-title">
-            <h3>Roti Kering</h3>
-            <span class="product-number">02</span>
-          </div>
-          <p>Camilan untuk menemani secangkir teh dan obrolan yang panjang.</p>
-          <a class="product-link" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20lihat%20pilihan%20roti%20kering%3F" target="_blank" rel="noopener noreferrer">
-            <span>Tanya Roti Kering</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="product reveal" data-category="brownies">
-          <button type="button" class="product-stage" data-inspect="brownies" data-note="Pandan, mocca, dan coklat bertabur wijen. Tiga warna, tiga rasa." aria-label="Lihat detail Brownies">
-            <span class="tilt-wrap">
-              <img src="./assets/render-brownies.png" alt="Ilustrasi Brownies pandan, mocca, dan cokelat bertabur wijen Nadia" width="1024" height="1024" loading="lazy" decoding="async">
-            </span>
-            <span class="stage-hint" aria-hidden="true">Sentuh untuk detail</span>
-          </button>
-          <div class="product-title">
-            <h3>Brownies</h3>
-            <span class="product-number">03</span>
-          </div>
-          <p>Sepotong manis yang pas untuk dinikmati sendiri maupun dibagi.</p>
-          <a class="product-link" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20lihat%20varian%20brownies%20yang%20tersedia%3F" target="_blank" rel="noopener noreferrer">
-            <span>Tanya Brownies</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-
-        <article class="product reveal" data-category="pia">
-          <button type="button" class="product-stage" data-inspect="pia" data-note="Kulit berlapis tipis dengan isian lembut di bagian tengah." aria-label="Lihat detail Pia">
-            <span class="tilt-wrap">
-              <img src="./assets/render-pia.png" alt="Ilustrasi Pia berlapis lembut Nadia" width="1024" height="1024" loading="lazy" decoding="async">
-            </span>
-            <span class="stage-hint" aria-hidden="true">Sentuh untuk detail</span>
-          </button>
-          <div class="product-title">
-            <h3>Pia</h3>
-            <span class="product-number">04</span>
-          </div>
-          <p>Berlapis lembut untuk teman minum teh dan berbagi bersama.</p>
-          <a class="product-link" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20tanya%20pilihan%20pia%3F" target="_blank" rel="noopener noreferrer">
-            <span>Tanya Pia</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-      </div>
-
-      <div class="catalog-empty" id="catalog-empty" hidden>
-        <p>Belum ada pilihan pada kategori ini.</p>
-        <button type="button" class="button button-on-light" id="reset-filter">Tampilkan semua pilihan</button>
-      </div>
-
-      <p class="render-note">Visual produk di atas merupakan ilustrasi berdasarkan referensi dapur Nadia. Pilihan varian, harga, dan ketersediaan dikonfirmasi langsung melalui WhatsApp.</p>
-    </section>
-
-    <section class="gallery-band" id="galeri" aria-labelledby="gallery-title">
-      <div class="section-wrap gallery">
-        <div class="gallery-heading reveal">
-          <div>
-            <p class="eyebrow">DARI INSTAGRAM NADIA</p>
-            <h2 id="gallery-title">POSTER TERBARU DARI DAPUR NADIA.</h2>
-          </div>
-          <p class="gallery-subtitle">Geser ke samping atau klik poster untuk melihat detailnya.</p>
-        </div>
-
-        <div class="instagram-track" id="instagram-gallery" tabindex="0" aria-label="Galeri poster brownies, geser ke samping atau gunakan tombol panah">
-          <figure class="instagram-slide" data-caption="01 / BROWNIES PANDAN">
-            <img src="./assets/poster-brownies-1.png" alt="Poster Brownies Nadia rasa pandan" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="instagram-slide" data-caption="02 / LEMBUT DAN NAGIH">
-            <img src="./assets/poster-brownies-2.png" alt="Poster Brownies Nadia rasa pandan, mocca, dan cokelat" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="instagram-slide" data-caption="03 / PILIHAN KEMASAN BROWNIES">
-            <img src="./assets/poster-brownies-3.png" alt="Poster pilihan kemasan dan harga Brownies Nadia" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-        </div>
-
-        <div class="gallery-bottom">
-          <span class="gallery-caption" id="gallery-caption">01 / BROWNIES PANDAN</span>
-
-          <div class="gallery-progress" role="group" aria-label="Pilih poster galeri">
-            <button type="button" class="progress-dot active" data-slide="0" aria-label="Lihat poster 1 dari 3" aria-current="true">
-              <span class="progress-bar" aria-hidden="true"></span>
+          <div class="hero-tabs" role="tablist" aria-label="Pilih produk unggulan baru keluar oven">
+            <button type="button" class="hero-tab active" role="tab" aria-selected="true" data-hero-item="roti">
+              <span class="tab-num">01</span>
+              <span>Roti Original</span>
             </button>
-            <button type="button" class="progress-dot" data-slide="1" aria-label="Lihat poster 2 dari 3" aria-current="false">
-              <span class="progress-bar" aria-hidden="true"></span>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-item="brownies">
+              <span class="tab-num">02</span>
+              <span>Brownies 3 Rasa</span>
             </button>
-            <button type="button" class="progress-dot" data-slide="2" aria-label="Lihat poster 3 dari 3" aria-current="false">
-              <span class="progress-bar" aria-hidden="true"></span>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-item="kering">
+              <span class="tab-num">03</span>
+              <span>Roti Kering</span>
+            </button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-item="pia">
+              <span class="tab-num">04</span>
+              <span>Pia Berlapis</span>
             </button>
           </div>
 
-          <div class="gallery-controls">
-            <button type="button" id="gallery-prev" aria-label="Poster sebelumnya">←</button>
-            <button type="button" id="gallery-next" aria-label="Poster berikutnya">→</button>
+          <dl class="hero-specs">
+            <div class="spec-item">
+              <dt>Tekstur &amp; Ciri</dt>
+              <dd id="hero-meta-texture">Empuk lembut, olesan kuning keemasan mengilap</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Sajian Pas</dt>
+              <dd id="hero-meta-pairing">Sarapan pagi, bekal sekolah, teman kopi</dd>
+            </div>
+          </dl>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-pandan" href="#menu">Lihat Menu &amp; Pesan</a>
+            <button type="button" id="hero-quick-add" class="btn btn-outline-dark">+ Tambah Roti Original ke Keranjang</button>
+          </div>
+        </div>
+
+        <div class="hero-stage-col">
+          <div id="hero-visual-stage" class="hero-visual-stage" data-item="roti">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="tilt-wrap" id="hero-tilt-wrap">
+              <img id="hero-food-img" class="hero-food-img" src="./assets/render-roti.png" alt="Roti Original Nadia Bakery berbentuk bulat keemasan mengilap" width="1536" height="1024" fetchpriority="high" decoding="async">
+            </div>
           </div>
 
-          <span class="sr-only" id="gallery-status" aria-live="polite"></span>
+          <div class="hero-plaque" aria-live="polite">
+            <div class="plaque-left">
+              <span id="hero-item-tag" class="plaque-tag">FRESH · SOFT · PREMIUM TASTE</span>
+              <strong id="hero-item-name" class="plaque-name">Roti Original</strong>
+            </div>
+            <span id="hero-item-price" class="plaque-price">Tanya harga via WA</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="ordering section-wrap" id="pesan" aria-labelledby="ordering-title">
-      <div class="ordering-grid">
-        <div class="ordering-steps reveal">
-          <p class="eyebrow">DARI LAYAR KE MEJA MAKAN</p>
-          <h2 id="ordering-title">PILIH FAVORITMU. KAMI TUNGGU SAPAANMU.</h2>
+    <!-- Band 2: Interactive Menu & Order Builder -->
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-wrap">
+        <div class="menu-top reveal">
+          <div class="menu-heading">
+            <p class="eyebrow">PILIHAN DARI DAPUR KAMI</p>
+            <h2 id="menu-title">Empat Sajian Andalan, Siap Masuk Kotak Pesananmu.</h2>
+          </div>
 
-          <ol class="steps-list">
-            <li class="step-item">
-              <span class="step-num">01</span>
+          <div class="menu-controls">
+            <p class="menu-lead">Pilih varian yang kamu mau, susun ke keranjang pesanan, lalu kirim langsung ke WhatsApp tim Nadia.</p>
+            <div class="filters" role="group" aria-label="Filter kategori produk">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua <span class="filter-count">04</span></button>
+              <button type="button" class="filter-btn" data-filter="roti" aria-pressed="false">Roti Original</button>
+              <button type="button" class="filter-btn" data-filter="brownies" aria-pressed="false">Brownies</button>
+              <button type="button" class="filter-btn" data-filter="kering" aria-pressed="false">Roti Kering</button>
+              <button type="button" class="filter-btn" data-filter="pia" aria-pressed="false">Pia</button>
+            </div>
+            <p id="catalog-count" class="catalog-count">Menampilkan 4 dari 4 pilihan</p>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Featured Brownies Builder Card -->
+          <article class="product-card featured reveal" data-category="brownies">
+            <div class="featured-visual">
+              <button type="button" class="stage-inspect" data-tilt-stage aria-label="Perbesar tampilan Brownies Nadia">
+                <span class="tilt-wrap">
+                  <img src="./assets/render-brownies.png" alt="Brownies Nadia varian pandan, mocca, dan coklat bertabur wijen" width="1254" height="1254" loading="lazy" decoding="async">
+                </span>
+              </button>
+              <span class="visual-caption">01 · Pandan, Mocca &amp; Coklat Bertabur Wijen</span>
+            </div>
+
+            <div class="featured-body">
+              <div class="card-header-row">
+                <span class="card-num">MENU UNGGULAN</span>
+                <span id="brownies-price-display" class="price-pill">Rp27.000 / box</span>
+              </div>
+              <h3>Brownis Nadia</h3>
+              <p class="card-desc">Bolu panggang lembut bertabur wijen dengan pilihan rasa pandan harum, mocca karamel, dan coklat pekat. Tersedia dalam kemasan Box dan Mika.</p>
+
+              <div class="selector-group">
+                <span class="selector-label">Pilih Kemasan</span>
+                <div class="chip-row" role="group" aria-label="Pilih kemasan Brownis Nadia">
+                  <button type="button" class="choice-chip active" data-pack="box" data-price="27000" data-pack-label="Kemasan Box (Isi 15)" aria-pressed="true">
+                    Box · Isi 15 (Rp27.000)
+                  </button>
+                  <button type="button" class="choice-chip" data-pack="mika" data-price="8000" data-pack-label="Kemasan Mika (Isi 4)" aria-pressed="false">
+                    Mika · Isi 4 (Rp8.000)
+                  </button>
+                </div>
+              </div>
+
+              <div class="selector-group">
+                <span class="selector-label">Pilih Rasa</span>
+                <div class="chip-row" role="group" aria-label="Pilih rasa Brownis Nadia">
+                  <button type="button" class="choice-chip active" data-flavor="Campur 3 Rasa" aria-pressed="true">Campur 3 Rasa</button>
+                  <button type="button" class="choice-chip" data-flavor="Pandan" aria-pressed="false">Pandan</button>
+                  <button type="button" class="choice-chip" data-flavor="Mocca" aria-pressed="false">Mocca</button>
+                  <button type="button" class="choice-chip" data-flavor="Coklat" aria-pressed="false">Coklat</button>
+                </div>
+              </div>
+
+              <div class="card-actions featured-actions">
+                <button type="button" id="add-brownies-btn" class="btn btn-pandan">+ Tambah ke Keranjang</button>
+                <a class="btn btn-outline-light" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20saya%20ingin%20pesan%20Brownis%20Nadia." target="_blank" rel="noopener noreferrer">Tanya WA <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Companion Card: Roti Original -->
+          <article class="product-card companion reveal" data-category="roti">
+            <button type="button" class="stage-inspect companion-visual" data-tilt-stage aria-label="Perbesar tampilan Roti Original">
+              <span class="tilt-wrap">
+                <img src="./assets/render-roti.png" alt="Ilustrasi Roti Original Nadia berbentuk bulat keemasan" width="1536" height="1024" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <div class="companion-body">
+              <div class="card-header-row">
+                <span class="card-num">02</span>
+                <span class="price-note">Harga via WhatsApp</span>
+              </div>
+              <h3>Roti Original</h3>
+              <p class="card-desc">Roti manis rumahan dengan permukaan kuning keemasan mengilap, empuk untuk sarapan pagi atau bekal perjalanan.</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-pandan btn-full" data-add-product="roti">+ Tambah ke Daftar Pesan</button>
+                <a class="btn btn-outline-light btn-full" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20tanya%20harga%20dan%20stok%20Roti%20Original%3F" target="_blank" rel="noopener noreferrer">Tanya WA <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Companion Card: Roti Kering -->
+          <article class="product-card companion reveal" data-category="kering">
+            <button type="button" class="stage-inspect companion-visual" data-tilt-stage aria-label="Perbesar tampilan Roti Kering">
+              <span class="tilt-wrap">
+                <img src="./assets/render-kering.png" alt="Ilustrasi irisan Roti Kering panggang dengan taburan keju tipis" width="1374" height="1145" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <div class="companion-body">
+              <div class="card-header-row">
+                <span class="card-num">03</span>
+                <span class="price-note">Harga via WhatsApp</span>
+              </div>
+              <h3>Roti Kering</h3>
+              <p class="card-desc">Irisan roti panggang renyah dengan taburan keju ringan. Camilan awet untuk teman teh sore dan obrolan santai.</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-pandan btn-full" data-add-product="kering">+ Tambah ke Daftar Pesan</button>
+                <a class="btn btn-outline-light btn-full" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20tanya%20harga%20dan%20stok%20Roti%20Kering%3F" target="_blank" rel="noopener noreferrer">Tanya WA <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Companion Card: Pia -->
+          <article class="product-card companion reveal" data-category="pia">
+            <button type="button" class="stage-inspect companion-visual" data-tilt-stage aria-label="Perbesar tampilan Pia Berlapis">
+              <span class="tilt-wrap">
+                <img src="./assets/render-pia.png" alt="Ilustrasi Pia berlapis lembut dengan isian padat" width="1254" height="1254" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <div class="companion-body">
+              <div class="card-header-row">
+                <span class="card-num">04</span>
+                <span class="price-note">Harga via WhatsApp</span>
+              </div>
+              <h3>Pia Berlapis</h3>
+              <p class="card-desc">Kulit panggang tipis berlapis renyah dengan isian lembut yang padat dan manis pas untuk dinikmati bersama keluarga.</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-pandan btn-full" data-add-product="pia">+ Tambah ke Daftar Pesan</button>
+                <a class="btn btn-outline-light btn-full" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20boleh%20tanya%20harga%20dan%20pilihan%20Pia%3F" target="_blank" rel="noopener noreferrer">Tanya WA <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <p>Belum ada sajian pada kategori ini.</p>
+          <button type="button" id="reset-filter" class="btn btn-outline-light">Tampilkan Semua Menu</button>
+        </div>
+
+        <p class="render-note">Catatan jujur: foto Brownis Nadia di bagian Brownies Studio adalah foto asli dari Instagram resmi @nadiabakery_, sedangkan visual produk di katalog ini merupakan ilustrasi referensi dapur. Varian, stok harian, dan harga Roti Original, Roti Kering, serta Pia dikonfirmasi via WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- Band 3: Interactive Brownies Studio Photo Showcase -->
+    <section class="studio-section" id="brownies-studio" aria-labelledby="studio-title">
+      <div class="section-wrap studio-grid">
+        <div class="studio-left reveal">
+          <p class="eyebrow">FOTO ASLI DARI @NADIABAKERY_</p>
+          <h2 id="studio-title">Kenali Tiga Rasa Brownis Nadia.</h2>
+          <p class="studio-lead">Pilih kartu rasa di bawah untuk melihat foto asli dari dapur dan kemasan resmi Brownis Nadia.</p>
+
+          <div class="flavor-list" role="group" aria-label="Pilih foto rasa dan kemasan Brownis Nadia">
+            <button type="button" class="flavor-btn active" data-studio-index="0" aria-pressed="true">
+              <span class="flavor-swatch swatch-pandan" aria-hidden="true"></span>
+              <span class="flavor-copy">
+                <strong>Pandan Wijen</strong>
+                <span>Potongan lembut berwarna hijau pandan alami dengan taburan wijen panggang.</span>
+              </span>
+            </button>
+
+            <button type="button" class="flavor-btn" data-studio-index="1" aria-pressed="false">
+              <span class="flavor-swatch swatch-mocca" aria-hidden="true"></span>
+              <span class="flavor-copy">
+                <strong>Mocca &amp; Coklat (Campur 3 Rasa)</strong>
+                <span>Perpaduan tiga lapis rasa: pandan harum, mocca karamel, dan coklat pekat dalam satu kotak.</span>
+              </span>
+            </button>
+
+            <button type="button" class="flavor-btn" data-studio-index="2" aria-pressed="false">
+              <span class="flavor-swatch swatch-box" aria-hidden="true"></span>
+              <span class="flavor-copy">
+                <strong>Kemasan Box Isi 15 (Rp27.000)</strong>
+                <span>Siap untuk suguhan tamu atau buah tangan. Tersedia juga Kemasan Mika isi 4 seharga Rp8.000.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="studio-quick-actions">
+            <button type="button" class="btn btn-pandan" data-quick-pack="box">Masukkan Box Isi 15 (Rp27.000)</button>
+            <button type="button" class="btn btn-outline-light" data-quick-pack="mika">Masukkan Mika Isi 4 (Rp8.000)</button>
+          </div>
+        </div>
+
+        <div class="studio-right reveal">
+          <div class="studio-frame" tabindex="0" id="studio-stage" aria-label="Galeri foto asli Brownis Nadia, gunakan panah kiri atau kanan">
+            <img id="studio-photo" src="./assets/poster-brownies-1.png" alt="Poster foto asli Brownis Nadia rasa pandan dengan taburan wijen" width="1080" height="1350" loading="lazy" decoding="async">
+          </div>
+
+          <div class="studio-bar">
+            <span id="studio-caption" class="studio-caption">01 / BROWNIS PANDAN WIJEN</span>
+
+            <div class="studio-dots" role="group" aria-label="Pilih slide foto Brownis Nadia">
+              <button type="button" class="studio-dot active" data-studio-index="0" aria-label="Foto 1 dari 3" aria-current="true">
+                <span aria-hidden="true"></span>
+              </button>
+              <button type="button" class="studio-dot" data-studio-index="1" aria-label="Foto 2 dari 3" aria-current="false">
+                <span aria-hidden="true"></span>
+              </button>
+              <button type="button" class="studio-dot" data-studio-index="2" aria-label="Foto 3 dari 3" aria-current="false">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="studio-arrows">
+              <button type="button" id="studio-prev" aria-label="Foto sebelumnya">←</button>
+              <button type="button" id="studio-next" aria-label="Foto berikutnya">→</button>
+            </div>
+          </div>
+          <span id="studio-status" class="sr-only" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Kisah Dapur Sejak 2005 -->
+    <section class="heritage-section" id="tentang" aria-labelledby="heritage-title">
+      <div class="section-wrap heritage-grid">
+        <div class="heritage-crest reveal">
+          <div class="crest-card">
+            <img src="./assets/logo-black.png" alt="Lambang resmi Nadia Bakery Since 2005" width="2000" height="2000" loading="lazy" decoding="async">
+            <p class="crest-stamp">PABRIK ROTI RUMAHAN · SEJAK 2005</p>
+          </div>
+        </div>
+
+        <div class="heritage-body reveal">
+          <p class="eyebrow">TENTANG NADIA BAKERY</p>
+          <h2 id="heritage-title">Dua Dekade Menjaga Rasa Hangat Dari Dapur Rumahan.</h2>
+          <p class="heritage-lead">Berdiri sejak 2005, Nadia Bakery meracik roti dan kue rumahan yang segar, lembut, dan akrab di meja keluarga di Simpang Sebabi, Kotawaringin Timur.</p>
+
+          <ol class="pillar-list">
+            <li>
+              <span class="pillar-num">01</span>
               <div>
-                <h3>Temukan pilihanmu</h3>
-                <p>Pilih dari 4 favorit Nadia: Roti Original, Roti Kering, Brownies, atau Pia.</p>
+                <h3>Panggang Rumahan Setiap Hari</h3>
+                <p>Dibuat langsung di pabrik roti rumahan kami di Jl. H. Johari No. 85 dengan karakter tekstur lembut dan aroma panggangan hangat.</p>
               </div>
             </li>
-            <li class="step-item">
-              <span class="step-num">02</span>
+            <li>
+              <span class="pillar-num">02</span>
               <div>
-                <h3>Ngobrol lewat WhatsApp</h3>
-                <p>Tanyakan varian, harga, jumlah, dan kapan pesananmu dibutuhkan.</p>
+                <h3>Pilihan Roti Hingga Brownies 3 Rasa</h3>
+                <p>Mulai dari Roti Original dan Roti Kering untuk teman minum teh, Pia berlapis lembut, hingga Brownis Nadia varian pandan, mocca, dan coklat.</p>
               </div>
             </li>
-            <li class="step-item">
-              <span class="step-num">03</span>
+            <li>
+              <span class="pillar-num">03</span>
               <div>
-                <h3>Konfirmasi bersama</h3>
-                <p>Sepakati detail pembayaran dan cara menerima pesanan dengan tim Nadia.</p>
+                <h3>Komunikasi Langsung Tanpa Perantara</h3>
+                <p>Cukup susun pesanan di website lalu kirim ke WhatsApp Ai Nurhayati untuk memastikan stok harian, jumlah kotak acara, dan cara pengambilan.</p>
               </div>
             </li>
           </ol>
         </div>
+      </div>
+    </section>
 
-        <div class="ordering-faq reveal">
-          <h3 class="faq-heading">Pertanyaan Umum</h3>
-          <div class="faq" aria-label="Pertanyaan yang sering ditanyakan">
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-panel-1">
-                <span>Bagaimana cara melihat harga dan pilihan produk?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
-                <div>
-                  <p>Klik tombol pesan pada Roti Original, Roti Kering, Brownies, atau Pia. Tim Nadia Bakery akan memberikan informasi harga dan ketersediaan terbaru melalui WhatsApp.</p>
+    <!-- Band 5: Lokasi Pabrik Roti, Cara Pesan & FAQ -->
+    <section class="location-section" id="lokasi" aria-labelledby="location-title">
+      <div class="section-wrap location-grid">
+        <div class="location-left reveal">
+          <p class="eyebrow">KUNJUNGI ATAU HUBUNGI KAMI</p>
+          <h2 id="location-title">Pabrik Roti Rumahan di Simpang Sebabi.</h2>
+
+          <div class="address-card">
+            <dl class="address-list">
+              <div>
+                <dt>Nama Usaha / Kontak</dt>
+                <dd>Nadia Bakery (Ai Nurhayati)</dd>
+              </div>
+              <div>
+                <dt>Alamat Lengkap</dt>
+                <dd>Jl. H. Johari No. 85, Simpang Sebabi (Pabrik Roti Rumahan)</dd>
+              </div>
+              <div>
+                <dt>Patokan Lokasi</dt>
+                <dd>Pabrik Roti Zainal</dd>
+              </div>
+              <div>
+                <dt>Wilayah</dt>
+                <dd>Kec. Telawang, Kab. Kotawaringin Timur, Kalimantan Tengah 74352</dd>
+              </div>
+              <div>
+                <dt>WhatsApp &amp; Telepon</dt>
+                <dd>
+                  <a href="https://wa.me/6285652428856" target="_blank" rel="noopener noreferrer">0856-5242-8856</a>
+                  <span class="sep" aria-hidden="true"> · </span>
+                  <a href="https://wa.me/6282250561757" target="_blank" rel="noopener noreferrer">0822-5056-1757</a>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="address-actions">
+              <a class="btn btn-pandan" href="https://www.google.com/maps/search/?api=1&query=Jl.+H.+Johari+No.+85+Simpang+Sebabi+Telawang+Kotawaringin+Timur+Kalimantan+Tengah+74352" target="_blank" rel="noopener noreferrer">
+                Buka di Google Maps <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" id="copy-address-btn" class="btn btn-outline-light">Salin Alamat</button>
+              <a class="btn btn-outline-light" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20saya%20ingin%20bertanya%20petunjuk%20lokasi%20atau%20memesan." target="_blank" rel="noopener noreferrer">
+                Chat WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p id="copy-address-status" class="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="location-right reveal">
+          <div class="order-mini-steps">
+            <h3 class="sub-heading">Cara Pesan Praktis</h3>
+            <ol class="mini-steps">
+              <li><strong>01. Susun di Keranjang:</strong> Tambah Roti Original, Roti Kering, Pia, atau Brownis Box/Mika sesuai jumlah kebutuhan.</li>
+              <li><strong>02. Kirim ke WhatsApp:</strong> Klik kirim di laci keranjang untuk langsung membuka pesan pesanan siap kirim ke 0856-5242-8856.</li>
+              <li><strong>03. Konfirmasi &amp; Ambil:</strong> Tim Nadia akan mengonfirmasi total biaya dan waktu pengambilan di Simpang Sebabi.</li>
+            </ol>
+          </div>
+
+          <div class="faq-wrap">
+            <h3 class="sub-heading">Pertanyaan Umum</h3>
+            <div class="faq" aria-label="Pertanyaan yang sering ditanyakan">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-panel-1">
+                  <span>Berapa harga Brownies Nadia dan produk lainnya?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+                  <div>
+                    <p>Brownis Nadia tersedia dalam Kemasan Box isi 15 seharga Rp27.000 dan Kemasan Mika isi 4 seharga Rp8.000. Untuk harga serta ketersediaan Roti Original, Roti Kering, dan Pia, silakan konfirmasi langsung via WhatsApp.</p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
-                <span>Bisakah pesan untuk acara atau berbagi dengan keluarga?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
-                <div>
-                  <p>Sampaikan jumlah dan tanggal kebutuhanmu melalui WhatsApp. Tim Nadia akan mengonfirmasi pilihan produk dan apakah pesanan dapat dipenuhi.</p>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
+                  <span>Bisakah pesan banyak untuk acara keluarga atau hantaran?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+                  <div>
+                    <p>Bisa. Susun jumlah kotak di keranjang pesanan atau tuliskan tanggal kebutuhanmu di kolom catatan sebelum mengirim ke WhatsApp agar tim Nadia dapat mengonfirmasi jadwal pembuatan.</p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
-                <span>Di mana lokasi Nadia Bakery?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
-                <div>
-                  <p>Nadia Bakery berada di Kp. Lebak Jeruk, Parakansalak, Sukabumi. Hubungi kami untuk petunjuk lokasi serta konfirmasi pengambilan atau pengiriman pesanan.</p>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
+                  <span>Di mana lokasi pabrik roti Nadia Bakery?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+                  <div>
+                    <p>Nadia Bakery beralamat di Jl. H. Johari No. 85, Simpang Sebabi (Pabrik Roti Rumahan, patokan Pabrik Roti Zainal), Kec. Telawang, Kab. Kotawaringin Timur, Kalimantan Tengah 74352.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -308,49 +470,104 @@
       </div>
     </section>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <div class="contact-inner reveal">
-        <p class="eyebrow">DARI DAPUR KAMI, UNTUKMU</p>
-        <h2 id="contact-title">SEDIKIT MANIS.<br>BANYAK CERITA.</h2>
-        <p class="contact-copy">Kami tunggu sapaanmu. Yuk, temukan favorit barumu di Nadia.</p>
-        <div class="contact-actions">
-          <a class="button button-on-dark" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20saya%20ingin%20memesan.%20Boleh%20lihat%20menu%20yang%20tersedia%3F" target="_blank" rel="noopener noreferrer">
-            Pesan lewat WhatsApp <span aria-hidden="true">↗</span>
-          </a>
-          <a class="instagram-link" href="https://www.instagram.com/nadiabakery_/" target="_blank" rel="noopener noreferrer">
-            @nadiabakery_ <span aria-hidden="true">↗</span>
-          </a>
+    <!-- Band 6: Closing CTA -->
+    <section class="closing-cta" aria-labelledby="closing-title">
+      <div class="closing-inner reveal">
+        <div class="closing-logo-crop">
+          <img src="./assets/logo-white.png" alt="Nadia Bakery Since 2005" width="2000" height="2000" loading="lazy" decoding="async">
+        </div>
+        <p class="hero-stamp">FRESH · SOFT · PREMIUM TASTE</p>
+        <h2 id="closing-title">Sedikit Manis, Banyak Cerita.</h2>
+        <p class="closing-copy">Siap memesan untuk dinikmati di rumah atau dibagikan? Susun daftar pilihanmu atau langsung sapa tim kami.</p>
+        <div class="closing-actions">
+          <button type="button" id="closing-open-cart" class="btn btn-pandan">Buka Keranjang Pesanan</button>
+          <a class="btn btn-outline-dark" href="https://wa.me/6285652428856?text=Halo%20Nadia%20Bakery%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Chat WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="btn-text-light" href="https://www.instagram.com/nadiabakery_/" target="_blank" rel="noopener noreferrer">@nadiabakery_ <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-col">
-        <a class="brand footer-brand" href="#utama">Nadia<span class="brand-sub">BAKERY</span></a>
-        <p class="footer-desc">Roti Original, Roti Kering, Brownies &amp; Pia.<br>Fresh · Soft · Premium Taste.</p>
+        <strong class="footer-title">Nadia Bakery</strong>
+        <p class="footer-meta-sub">Pabrik Roti Rumahan · Sejak 2005</p>
+        <p class="footer-desc">Roti Original, Brownis Nadia (Pandan, Mocca, Coklat), Roti Kering, dan Pia Berlapis. Fresh · Soft · Premium Taste.</p>
       </div>
 
       <div class="footer-col">
-        <span class="footer-label">TEMUKAN KAMI</span>
-        <p>Kp. Lebak Jeruk, Parakansalak<br>Sukabumi, Jawa Barat</p>
+        <span class="footer-label">ALAMAT DAPUR</span>
+        <p>Jl. H. Johari No. 85, Simpang Sebabi<br>Patokan: Pabrik Roti Zainal<br>Kec. Telawang, Kab. Kotawaringin Timur<br>Kalimantan Tengah 74352</p>
       </div>
 
       <div class="footer-col">
-        <span class="footer-label">SAPA KAMI</span>
+        <span class="footer-label">HUBUNGI KAMI</span>
         <ul class="footer-links">
-          <li><a href="https://wa.me/6285652428856" target="_blank" rel="noopener noreferrer">0856-5242-8856 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/6285652428856" target="_blank" rel="noopener noreferrer">WhatsApp 0856-5242-8856 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/6282250561757" target="_blank" rel="noopener noreferrer">WhatsApp 0822-5056-1757 <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://www.instagram.com/nadiabakery_/" target="_blank" rel="noopener noreferrer">Instagram @nadiabakery_ <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Nadia Bakery</span>
-      <span class="footer-tagline">Sedikit manis. Banyak cerita.</span>
-      <a class="back-top" href="#utama">Kembali ke atas ↑</a>
+      <span>© <span id="year">2026</span> Nadia Bakery · Ai Nurhayati</span>
+      <a class="back-top" href="#beranda">Kembali ke atas ↑</a>
     </div>
   </footer>
+
+  <!-- Interactive Order Cart Drawer -->
+  <div id="order-drawer" class="order-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-eyebrow">DAFTAR PESANAN</p>
+          <h2 id="drawer-title">Keranjang Nadia Bakery</h2>
+        </div>
+        <button type="button" id="drawer-close" class="drawer-close" aria-label="Tutup keranjang pesanan">×</button>
+      </div>
+
+      <div id="cart-empty" class="cart-empty">
+        <p>Keranjang pesananmu masih kosong. Pilih roti atau brownis favoritmu untuk mulai menyusun pesanan.</p>
+        <button type="button" id="drawer-browse-btn" class="btn btn-pandan">Lihat Pilihan Menu</button>
+      </div>
+
+      <div id="cart-populated" class="cart-populated" hidden>
+        <ul id="cart-items-list" class="cart-items-list"></ul>
+
+        <div class="drawer-form">
+          <div class="field-group">
+            <label for="order-name">Nama Pemesan (opsional)</label>
+            <input id="order-name" type="text" placeholder="Tulis namamu" autocomplete="name">
+          </div>
+
+          <div class="field-group">
+            <label for="order-note">Catatan / Tanggal Pengambilan (opsional)</label>
+            <textarea id="order-note" rows="2" placeholder="Contoh: ambil sore jam 16.00 atau kirim sekitar Simpang Sebabi"></textarea>
+          </div>
+        </div>
+
+        <div class="drawer-summary">
+          <div class="summary-row">
+            <span>Estimasi Subtotal Brownies</span>
+            <strong id="cart-summary-total">Rp0</strong>
+          </div>
+          <p id="cart-summary-note" class="summary-note"></p>
+
+          <div class="drawer-actions">
+            <a id="send-wa-btn" class="btn btn-pandan btn-full" href="https://wa.me/6285652428856" target="_blank" rel="noopener noreferrer">
+              Kirim Pesanan via WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" id="copy-order-btn" class="btn btn-outline-light btn-full">Salin Ringkasan Pesanan</button>
+          </div>
+          <p id="copy-order-status" class="copy-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
