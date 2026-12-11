@@ -21,7 +21,7 @@ Mengadaptasi referensi Monte yang diberikan pemilik: hero terakota `#b84b30`, ka
 
 Informasi profil, logo, foto: https://www.instagram.com/nadiabakery_/ — diperiksa 20 Oktober 2026.
 
-- WhatsApp: 0856-5242-8856.
+- WhatsApp: +62 896-1111-5384.
 - Lokasi: Kp. Lebak Jeruk, Parakansalak – Sukabumi.
 - Foto brownies: posting 20 April 2026 dan 10 April 2026.
 - Ilustrasi roti dan roti kering adalah ilustrasi kategori, bukan foto produk. Ganti dengan foto asli saat tersedia.

@@ -2,7 +2,7 @@
 
 (() => {
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const WA_BASE = 'https://wa.me/6285652428856';
+  const WA_BASE = 'https://wa.me/6289611115384';
 
   const BAKERY_ITEMS = {
     roti: {
@@ -106,7 +106,7 @@
     });
   }
 
-  // 2. Keranjang Pesanan Drawer -> WhatsApp +62 856-5242-8856
+  // 2. Keranjang Pesanan Drawer -> WhatsApp +62 896-1111-5384
   const cart = [];
   const cartOpenBtn = document.querySelector('#cart-open-btn');
   const footerOpenCartBtn = document.querySelector('#footer-open-cart');
